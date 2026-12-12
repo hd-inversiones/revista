@@ -1,4 +1,4 @@
-# Horizonte · Revista institucional H+D Inversiones
+# Visión H+D · Revista institucional H+D Inversiones
 
 Sitio publicado con GitHub Pages: https://hd-inversiones.github.io/revista/
 
