@@ -166,12 +166,18 @@ h2.tit em{font-weight:500}
 .contra p{font-size:2.8cqw;opacity:.8}
 .contra .lineas{display:flex;gap:4cqw;justify-content:center;font-size:2.5cqw;color:var(--arena);margin-bottom:8cqw}
 
+.logo-hd{fill:currentColor;display:block}
+.portada .sub .logo-hd{height:7cqw;width:auto;aspect-ratio:580/410}
+.contra .logo-hd{width:46cqw;height:auto;aspect-ratio:580/410;margin:26cqw auto 0;color:#f5f1e8}
+.dir .logo-hd{width:22cqw;aspect-ratio:580/410;color:var(--petroleo);margin-top:4cqw}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<!-- LOGOTIPO H+D (vector) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo-hd" viewBox="120 60 580 410"><g><rect x="145" y="82" width="50" height="258" rx="3"/><rect x="195" y="183" width="115" height="49"/><rect x="310" y="82" width="50" height="101" rx="3"/><rect x="310" y="232" width="50" height="108" rx="3"/><rect x="383" y="108" width="52" height="197" rx="3"/><rect x="360" y="183" width="97" height="49"/><rect x="457" y="82" width="48" height="101" rx="3"/><rect x="457" y="232" width="48" height="108" rx="3"/><path d="M505 82H548A129 129 0 0 1 548 340H505V292H548A81 81 0 0 0 548 130H505Z"/></g><text x="410" y="437" text-anchor="middle" font-family="Jost,Inter,Helvetica,Arial,sans-serif" font-size="40" letter-spacing="1">INVERSIONES Y PROYECTOS</text></symbol></svg>
 <header class="barra">
-  <div class="marca">Visión H+D <small>Revista H+D Inversiones · Diciembre 2026</small></div>
+  <div class="marca">Visión H+D <small>Revista de H+D Inversiones y Proyectos · Diciembre 2026</small></div>
   <a href="../../index.html">Ediciones anteriores</a>
 </header>
 <p class="aviso">Plantilla con textos, cifras e imágenes de ejemplo. Arrastra la esquina de una página o usa las flechas.</p>
@@ -187,7 +193,7 @@ h2.tit em{font-weight:500}
   <div class="foto sangre" data-escena="ciudad"></div>
   <div class="cab">
     <p class="nombre">Visión <span>H+D</span></p>
-    <div class="sub"><span>H+D Inversiones</span><span>No. 01 · Diciembre 2026</span></div>
+    <div class="sub" style="align-items:center"><svg class="logo-hd" role="img" aria-label="H+D Inversiones y Proyectos"><use href="#logo-hd"/></svg><span>No. 01 · Diciembre 2026</span></div>
   </div>
   <div class="pie-port">
     <h1>Cerramos el año construyendo hogares y nuevos horizontes</h1>
@@ -378,7 +384,7 @@ h2.tit em{font-weight:500}
 <!-- PÁGINA 14 · CONTRAPORTADA -->
 <div class="pagina oscura contra" data-density="hard">
   <div class="in">
-    <div class="logo">H+D<small>INVERSIONES</small></div>
+    <svg class="logo-hd" role="img" aria-label="H+D Inversiones y Proyectos"><use href="#logo-hd"/></svg>
     <div>
       <div class="lineas"><span>Vivienda en serie</span><span>Vertical</span><span>Campestre</span></div>
       <p>Visión H+D · Revista institucional · Diciembre 2026</p>
