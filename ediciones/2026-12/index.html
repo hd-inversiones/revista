@@ -47,7 +47,7 @@ footer.ctrl button:focus-visible{outline:2px solid var(--arena);outline-offset:2
 
 /* ---------- Página base ---------- */
 .pagina{background:var(--papel);overflow:hidden;container-type:size;position:relative}
-.pagina .in{position:absolute;inset:0;padding:8cqw 8cqw 10cqw;display:flex;flex-direction:column}
+.pagina .in{position:absolute;inset:0;padding:8cqw 8cqw 12cqw;display:flex;flex-direction:column}
 .pagina p{font-size:3.1cqw;line-height:1.55;margin:0 0 2.4cqw;font-weight:300}
 .folio{position:absolute;bottom:4cqw;left:8cqw;right:8cqw;display:flex;justify-content:space-between;
   font-size:2.3cqw;letter-spacing:.04em;color:#1d2a2e99;border-top:1px solid #1d2a2e22;padding-top:1.6cqw}
@@ -81,8 +81,10 @@ h2.tit em{font-weight:500}
 .portada .pie-port li::before{content:"";display:inline-block;width:5cqw;height:1px;background:var(--arena);vertical-align:middle;margin-right:2cqw}
 
 /* ---------- Índice ---------- */
-.indice ol{list-style:none;margin:2cqw 0 0;padding:0}
-.indice li{display:flex;gap:4cqw;align-items:baseline;padding:1.5cqw 0;border-bottom:1px solid #1d2a2e1f;cursor:pointer}
+.indice .in{padding-bottom:13cqw}
+.indice .regla{margin-bottom:2cqw}
+.indice ol{list-style:none;margin:0;padding:0;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
+.indice li{display:flex;gap:4cqw;align-items:baseline;padding:0 0 1cqw;border-bottom:1px solid #1d2a2e1f;cursor:pointer}
 .indice li b{font-family:var(--serif);font-size:5cqw;color:var(--arena);font-weight:500;width:9cqw}
 .indice li span{font-family:var(--serif);font-size:4.2cqw;color:var(--petroleo)}
 .indice li small{display:block;font-family:var(--sans);font-size:2.5cqw;color:#1d2a2e99;font-weight:300}
