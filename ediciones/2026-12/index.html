@@ -217,6 +217,21 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
 .contra p{font-size:2.5cqw;opacity:.8;margin-bottom:6cqw}
 .contra .fin{position:absolute;left:0;right:0;bottom:4cqw;height:.6cqw;background:var(--oro-grad)}
 
+/* ---------- Video (YouTube) ---------- */
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:flex;align-items:center;gap:1.6cqw;
+  background:#0a1730d9;color:#fff;border:.4cqw solid var(--oro);border-radius:10cqw;padding:1.6cqw 3.4cqw 1.6cqw 1.6cqw;
+  font:700 2.4cqw var(--sans);letter-spacing:.1em;cursor:pointer}
+.play::before{content:"";width:6cqw;height:6cqw;border-radius:50%;background:var(--oro-grad);
+  flex:none}
+.play i{position:absolute;left:3.7cqw;top:50%;transform:translateY(-50%);width:0;height:0;border-style:solid;border-width:1.3cqw 0 1.3cqw 2.1cqw;border-color:transparent transparent transparent #fff}
+.play:hover{background:#0a1730}
+.play:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#visor{position:fixed;inset:0;z-index:50;background:#050b18e6;display:none;align-items:center;justify-content:center;padding:16px}
+#visor.abierto{display:flex}
+#visor .marco{width:min(100%,1000px,calc((100vh - 100px) * 16 / 9));aspect-ratio:16/9;background:#000;position:relative;box-shadow:0 20px 60px #0008}
+#visor iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#visor .cerrar{position:absolute;top:-52px;right:0;min-width:44px;min-height:44px;border-radius:22px;border:1px solid #d9a93a99;background:#ffffff14;color:#fff;font:600 15px var(--sans);padding:0 16px;cursor:pointer}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -297,7 +312,8 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
 <div class="pagina nota">
   <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">NOTA CENTRAL</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
   <div class="arriba">
-    <div class="foto"><img src="fotos/nota-evento.jpg" alt="Entrega presidencial de viviendas del programa Vivienda para el Bienestar"></div>
+    <!-- VIDEO: pega aquí el enlace de YouTube dentro de data-video="..." (si lo dejas vacío, no aparece el botón) -->
+    <div class="foto" data-video=""><img src="fotos/nota-evento.jpg" alt="Entrega presidencial de viviendas del programa Vivienda para el Bienestar"></div>
     <div class="titular">
       <h2>H+D, construyendo hogares y <span>transformando vidas</span></h2>
       <p class="bajada">Entrega presidencial de viviendas en el fraccionamiento 21 de Marzo</p>
@@ -488,6 +504,8 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
 </div>
 </main>
 
+<div id="visor" role="dialog" aria-modal="true" aria-label="Video"><div class="marco"><button class="cerrar" type="button">Cerrar ✕</button></div></div>
+
 <footer class="ctrl">
   <button id="ant" aria-label="Página anterior">‹ Anterior</button>
   <span id="indicador">Portada</span>
@@ -545,6 +563,26 @@ document.querySelectorAll('.foto[data-escena]').forEach(f=>{
   f.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${fn()}</svg>`);
 });
 
+
+/* Videos de YouTube: cualquier marco con data-video="enlace" muestra un botón "Ver video" */
+const idYT=u=>{u=(u||'').trim();const m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:'')};
+const visor=document.getElementById('visor'),marco=visor.querySelector('.marco');
+const cerrar=()=>{visor.classList.remove('abierto');const f=marco.querySelector('iframe');if(f)f.remove()};
+visor.querySelector('.cerrar').onclick=cerrar;
+visor.addEventListener('click',e=>{if(e.target===visor)cerrar()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+document.querySelectorAll('[data-video]').forEach(f=>{
+  const id=idYT(f.dataset.video);if(!id)return;
+  const b=document.createElement('button');b.type='button';b.className='play';b.innerHTML='<i></i>VER VIDEO';
+  ['mousedown','touchstart','pointerdown'].forEach(ev=>b.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+  b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();
+    const fr=document.createElement('iframe');
+    fr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+    fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.allowFullscreen=true;fr.title='Video';
+    marco.appendChild(fr);visor.classList.add('abierto');});
+  f.appendChild(b);
+});
+
 const libro=document.getElementById('libro');
 const ind=document.getElementById('indicador');
 const total=libro.querySelectorAll('.pagina').length;
@@ -557,7 +595,7 @@ pf.on('flip',pinta);pf.on('changeOrientation',pinta);pinta();
 document.getElementById('ant').onclick=()=>pf.flipPrev();
 document.getElementById('sig').onclick=()=>pf.flipNext();
 document.getElementById('pant').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev();});
+document.addEventListener('keydown',e=>{if(visor.classList.contains('abierto'))return;if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev();});
 document.querySelectorAll('[data-ir]').forEach(li=>li.addEventListener('click',()=>pf.flip(+li.dataset.ir-1)));
 }
 </script>
