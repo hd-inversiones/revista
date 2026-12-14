@@ -3,42 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visión H+D · Revista H+D Inversiones</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<title>Visión H+D · Revista corporativa</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--petroleo:#0e4a57;--osc:#082f38;--arena:#c9ad7a;--papel:#f5f1e8}
+:root{--marino:#10233f;--osc:#0a1730;--oro:#d9a93a;--oro-grad:linear-gradient(180deg,#f4d06e,#c9952b)}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Jost',Arial,sans-serif;background:var(--papel);color:#1d2a2e}
-header{background:var(--osc);color:var(--papel);padding:56px 20px 48px;text-align:center}
-h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(44px,9vw,84px);margin:0;line-height:1}
-header p{margin:10px 0 0;font-weight:300;opacity:.85}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;background:#f6f4ef;color:#1a2233}
+header{background:linear-gradient(180deg,#0b1d3d,#163668);color:#fff;padding:48px 20px 40px;text-align:center;border-bottom:6px solid var(--oro)}
+header p.k{font-size:13px;letter-spacing:.3em;margin:0 0 14px}
+h1{font-size:clamp(40px,9vw,76px);margin:0;line-height:1;font-weight:800}
+h1 span{background:var(--oro-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p.s{margin:12px 0 0;letter-spacing:.28em;font-size:13px}
 main{max-width:1100px;margin:0 auto;padding:40px 20px 60px}
-h2{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;color:var(--petroleo);font-size:30px;margin:0 0 20px}
+h2{color:var(--marino);font-size:24px;margin:0 0 20px;font-weight:800}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}
 a.ed{text-decoration:none;color:inherit;display:block}
-.tapa{aspect-ratio:3/4;background:linear-gradient(160deg,#2f7f86,var(--osc));color:var(--papel);padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px #082f3833;transition:transform .2s}
+.tapa{aspect-ratio:3/4;background:linear-gradient(180deg,#0b1d3d,#2a5590);color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px #0a173033;transition:transform .2s;border-bottom:5px solid var(--oro)}
 a.ed:hover .tapa{transform:translateY(-4px)}
-.tapa b{font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1}
-.tapa span{font-size:13px;border-top:1px solid #f5f1e877;padding-top:8px}
-.ed p{margin:10px 0 0;font-size:15px}
-.ed small{color:#1d2a2e99}
-footer{text-align:center;font-size:13px;color:#1d2a2e88;padding:20px}
+.tapa b{font-size:28px;font-weight:800;line-height:1}
+.tapa b span{color:#f2cd6a}
+.tapa small{font-size:12px;letter-spacing:.14em}
+.ed p{margin:10px 0 0;font-size:15px;font-weight:500}
+.ed p small{color:#1a223399;font-weight:400}
+footer{text-align:center;font-size:13px;color:#1a223388;padding:20px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo-hd" viewBox="120 60 580 410"><g><rect x="145" y="82" width="50" height="258" rx="3"/><rect x="195" y="183" width="115" height="49"/><rect x="310" y="82" width="50" height="101" rx="3"/><rect x="310" y="232" width="50" height="108" rx="3"/><rect x="383" y="108" width="52" height="197" rx="3"/><rect x="360" y="183" width="97" height="49"/><rect x="457" y="82" width="48" height="101" rx="3"/><rect x="457" y="232" width="48" height="108" rx="3"/><path d="M505 82H548A129 129 0 0 1 548 340H505V292H548A81 81 0 0 0 548 130H505Z"/></g><text x="410" y="437" text-anchor="middle" font-family="Jost,Inter,Helvetica,Arial,sans-serif" font-size="40" letter-spacing="1">INVERSIONES Y PROYECTOS</text></symbol></svg>
-<header><svg style="width:120px;aspect-ratio:580/410;fill:#f5f1e8;display:block;margin:0 auto 18px" role="img" aria-label="H+D Inversiones y Proyectos"><use href="#logo-hd"/></svg><h1>Visión H+D</h1><p>Revista institucional de H+D Inversiones y Proyectos</p></header>
+<header><p class="k">REVISTA CORPORATIVA</p><h1>VISIÓN <span>H+D</span></h1><p class="s">INVERSIONES Y PROYECTOS</p></header>
 <main>
   <h2>Todas las ediciones</h2>
   <div class="grid">
     <!-- CADA MES: copia este bloque, pégalo arriba de los demás y cambia la carpeta, el mes y el título -->
     <a class="ed" href="ediciones/2026-12/index.html">
-      <div class="tapa"><b>Visión H+D</b><span>No. 01 · Diciembre 2026</span></div>
-      <p>Cerramos el año construyendo hogares<br><small>Diciembre 2026</small></p>
+      <div class="tapa"><b>VISIÓN <span>H+D</span></b><small>EDICIÓN DICIEMBRE 2026</small></div>
+      <p>Construimos el presente, transformamos el futuro<br><small>Diciembre 2026</small></p>
     </a>
     <!-- FIN DEL BLOQUE -->
   </div>
 </main>
-<footer>H+D Inversiones · Uso interno</footer>
+<footer>H+D Inversiones y Proyectos · Uso interno</footer>
 </body>
 </html>

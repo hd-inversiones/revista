@@ -4,174 +4,219 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visión H+D · Diciembre 2026</title>
-<meta name="claude:search" content="Plantilla de revista digital corporativa mensual tipo flipbook para una desarrolladora inmobiliaria, con páginas que se pasan como una revista física. Incluye portada, mensaje de dirección, cifras clave, avances de obra, logros, nuevos proyectos, equipo, eventos, próximamente y contraportada. Estilo editorial en azul petróleo con tipografía serif y fotos a sangre. También se conoce como revista interna, boletín institucional o house organ.">
+<meta name="claude:search" content="Revista digital corporativa mensual tipo flipbook de una desarrolladora inmobiliaria, con páginas que se pasan como una revista física. Incluye portada, mensaje de dirección, nota central, cifras, avances de obra, logros, nuevos proyectos, equipo, eventos, próximamente y contraportada. Estilo azul marino con acentos dorados, tipografía sans geométrica y fotos a sangre. También se conoce como revista interna, boletín institucional o house organ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   COLORES Y TIPOGRAFÍAS DE LA REVISTA (identidad)
+   COLORES Y TIPOGRAFÍA DE LA REVISTA (identidad)
    Cambia aquí y se actualiza toda la revista.
    ========================================================= */
 :root{
-  --petroleo:#0e4a57;      /* color principal */
-  --petroleo-osc:#082f38;  /* fondos profundos */
-  --agua:#2f7f86;          /* apoyo */
-  --arena:#c9ad7a;         /* acento */
-  --papel:#f5f1e8;         /* páginas claras */
-  --tinta:#1d2a2e;         /* texto */
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --sans:'Jost','Helvetica Neue',Arial,sans-serif;
+  --marino:#10233f;        /* color principal */
+  --marino-osc:#0a1730;    /* fondos profundos */
+  --oro:#d9a93a;           /* acento dorado */
+  --oro-claro:#f2cd6a;
+  --oro-grad:linear-gradient(180deg,#f4d06e,#c9952b);
+  --papel:#ffffff;
+  --gris:#f3f0ea;
+  --tinta:#1a2233;
+  --sans:'Montserrat','Helvetica Neue',Arial,sans-serif;
   color-scheme:light dark;
 }
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;font-family:var(--sans);color:var(--tinta);overflow-x:clip;
-  background:radial-gradient(ellipse at 50% 30%,#1c5a66 0%,#0a2f37 55%,#061e24 100%);
+  background:radial-gradient(ellipse at 50% 30%,#1c3560 0%,#0d1c38 55%,#070f22 100%);
   display:flex;flex-direction:column;min-height:100vh}
 header.barra,footer.ctrl{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px clamp(12px,3vw,28px);color:#e9e2d2}
-.marca{font-family:var(--serif);font-size:22px;letter-spacing:.02em}
-.marca small{font-family:var(--sans);font-size:13px;opacity:.7;margin-left:8px;font-weight:300}
-.barra a{color:#e9e2d2;font-size:14px;text-decoration:none;border-bottom:1px solid #e9e2d266}
+  padding:12px clamp(12px,3vw,28px);color:#eef0f5}
+.marca{font-weight:800;font-size:20px;letter-spacing:.02em}
+.marca i{font-style:normal;color:var(--oro)}
+.marca small{font-size:13px;opacity:.7;margin-left:8px;font-weight:400;letter-spacing:0}
+.barra a{color:#eef0f5;font-size:14px;text-decoration:none;border-bottom:1px solid #d9a93a99}
 main{flex:1;display:grid;place-items:center;padding:4px clamp(8px,2vw,24px)}
-.libro-wrap{width:min(100%,1100px,calc((100vh - 150px) * 1.5));}
+.libro-wrap{width:min(100%,1100px,calc((100vh - 150px) * 1.5))}
 #libro{margin:0 auto}
 footer.ctrl{justify-content:center}
 footer.ctrl button{font:inherit;font-size:15px;min-width:44px;min-height:44px;padding:0 16px;border-radius:22px;
-  border:1px solid #e9e2d255;background:#ffffff12;color:#f5f1e8;cursor:pointer}
+  border:1px solid #d9a93a77;background:#ffffff10;color:#fff;cursor:pointer}
 footer.ctrl button:hover{background:#ffffff22}
-footer.ctrl button:focus-visible{outline:2px solid var(--arena);outline-offset:2px}
-#indicador{min-width:110px;text-align:center;font-size:14px;color:#e9e2d2cc}
-.aviso{text-align:center;color:#e9e2d299;font-size:13px;margin:0 0 10px}
+footer.ctrl button:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+#indicador{min-width:110px;text-align:center;font-size:14px;color:#eef0f5cc}
+.aviso{text-align:center;color:#eef0f599;font-size:13px;margin:0 0 10px;padding:0 12px}
 
 /* ---------- Página base ---------- */
 .pagina{background:var(--papel);overflow:hidden;container-type:size;position:relative}
-.pagina .in{position:absolute;inset:0;padding:8cqw 8cqw 12cqw;display:flex;flex-direction:column}
-.pagina p{font-size:3.1cqw;line-height:1.55;margin:0 0 2.4cqw;font-weight:300}
-.folio{position:absolute;bottom:4cqw;left:8cqw;right:8cqw;display:flex;justify-content:space-between;
-  font-size:2.3cqw;letter-spacing:.04em;color:#1d2a2e99;border-top:1px solid #1d2a2e22;padding-top:1.6cqw}
-.oscura .folio{color:#f5f1e8aa;border-color:#f5f1e833}
-.seccion{font-family:var(--serif);font-style:italic;font-size:3.6cqw;color:var(--agua);margin:0 0 2cqw}
-h2.tit{font-family:var(--serif);font-weight:600;font-size:8.4cqw;line-height:1.02;margin:0 0 3cqw;color:var(--petroleo)}
-h2.tit em{font-weight:500}
-.regla{width:14cqw;height:1px;background:var(--arena);margin:0 0 4cqw}
-.oscura{background:var(--petroleo);color:#f5f1e8}
-.oscura h2.tit{color:#f5f1e8}
-.oscura .seccion{color:var(--arena)}
+.pagina .in{position:absolute;inset:0;padding:15cqw 6cqw 11cqw;display:flex;flex-direction:column}
+.pagina p{font-size:2.9cqw;line-height:1.5;margin:0 0 2.2cqw}
+.oro{color:var(--oro)}
 
-/* ---------- Fotos (marcos de imagen) ----------
+/* Encabezado de página: VISIÓN H+D | SECCIÓN · EDICIÓN */
+.cab{position:absolute;top:0;left:0;right:0;height:8.5cqw;background:var(--marino);color:#fff;z-index:3;
+  display:flex;align-items:center;padding:0 5cqw;gap:3cqw;overflow:hidden}
+.cab>b{font-weight:800;font-size:3.6cqw;letter-spacing:.01em;white-space:nowrap}
+.cab>b i{font-style:normal;color:var(--oro)}
+.cab .sec{font-size:2.4cqw;letter-spacing:.26em;font-weight:500;border-left:1px solid #ffffff99;padding-left:3cqw;white-space:nowrap}
+.cab .ed{margin-left:auto;text-align:right;font-size:2cqw;line-height:1.35;letter-spacing:.14em;font-weight:500;position:relative;padding-left:6cqw;white-space:nowrap}
+.cab .ed::before{content:"";position:absolute;left:-1cqw;top:-3cqw;bottom:-3cqw;width:2.2cqw;background:var(--oro-grad);transform:skewX(-24deg)}
+.cab .ed b{display:block;font-size:2.3cqw;letter-spacing:.06em;font-weight:600}
+
+/* Número de página dorado */
+.num{position:absolute;right:0;bottom:0;z-index:3;background:var(--oro-grad);color:#fff;font-weight:700;font-size:3.6cqw;
+  padding:1.2cqw 3.4cqw 1.2cqw 6cqw;clip-path:polygon(3.4cqw 0,100% 0,100% 100%,0 100%)}
+.num.izq{right:auto;left:0;padding:1.2cqw 6cqw 1.2cqw 3.4cqw;clip-path:polygon(0 0,100% 0,calc(100% - 3.4cqw) 100%,0 100%)}
+
+/* Títulos */
+.antetitulo{font-size:2.3cqw!important;letter-spacing:.26em;font-weight:700;color:var(--oro);margin:0 0 1.6cqw!important;text-transform:uppercase}
+h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:var(--marino);letter-spacing:-.01em}
+.barra-oro{width:12cqw;height:.8cqw;background:var(--oro-grad);margin:0 0 3.4cqw;flex:none}
+.oscura{background:var(--marino);color:#fff}
+.oscura h2.tit{color:#fff}
+
+/* Fotos (marcos de imagen)
    Para usar una foto real, pon dentro del marco:
    <img src="fotos/mi-foto.jpg" alt="Descripción">          */
-.foto{position:relative;overflow:hidden;background:#cfd8d6}
+.foto{position:relative;overflow:hidden;background:#c9d0da}
 .foto>svg,.foto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.foto .pie{position:absolute;left:0;right:0;bottom:0;padding:6cqw 5cqw 3.2cqw;font-size:2.5cqw;color:#fff;
-  background:linear-gradient(transparent,#0008)}
-.sangre{position:absolute;inset:0}
+.foto .pie{position:absolute;left:0;right:0;bottom:0;padding:5cqw 3.4cqw 2.4cqw;font-size:2.2cqw;color:#fff;font-weight:500;
+  background:linear-gradient(transparent,#0a1730cc)}
 
 /* ---------- Portada ---------- */
-.portada .sangre::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#082f38dd 0%,#082f3840 38%,transparent 55%,#082f38e6 100%)}
-.portada .cab{position:absolute;top:7cqw;left:8cqw;right:8cqw;color:#f5f1e8;z-index:1}
-.portada .nombre span{color:var(--arena);font-size:.62em;font-weight:500}
-.portada .nombre{font-family:var(--serif);font-weight:600;font-size:17cqw;line-height:.9;letter-spacing:.01em;margin:0}
-.portada .sub{display:flex;justify-content:space-between;font-size:2.8cqw;border-top:1px solid #f5f1e888;margin-top:2.4cqw;padding-top:1.8cqw;font-weight:400}
-.portada .pie-port{position:absolute;bottom:8cqw;left:8cqw;right:8cqw;color:#f5f1e8;z-index:1}
-.portada .pie-port h1{font-family:var(--serif);font-weight:500;font-style:italic;font-size:8.6cqw;line-height:1.02;margin:0 0 3cqw}
-.portada .pie-port ul{list-style:none;margin:0;padding:0;font-size:2.8cqw;display:grid;gap:1.2cqw}
-.portada .pie-port li::before{content:"";display:inline-block;width:5cqw;height:1px;background:var(--arena);vertical-align:middle;margin-right:2cqw}
+.portada{background:var(--marino-osc)}
+.portada::before{content:"";position:absolute;inset:0 0 auto 0;height:60cqw;
+  background:linear-gradient(180deg,#0b1d3d 0%,#163668 70%,#2a5590 100%)}
+.portada .fondo{position:absolute;left:0;right:0;top:43cqw;bottom:0}
+.portada .fondo::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,#2a5590 0%,#2a559000 14%,#0a173000 64%,#0a1730f2 92%)}
+.portada .top{position:absolute;left:5.5cqw;right:5cqw;top:4.5cqw;z-index:2;color:#fff}
+.portada .kicker{font-size:2.3cqw;letter-spacing:.3em;font-weight:500;border-left:.8cqw solid var(--oro);padding-left:2cqw;margin:0 0 2.4cqw}
+.portada .fila{display:flex;align-items:center;gap:3cqw}
+.portada .nombre{margin:0;font-weight:800;font-size:10.4cqw;line-height:.95;letter-spacing:-.01em;white-space:nowrap}
+.portada .nombre span{background:var(--oro-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.portada .edicion{border-left:.4cqw solid var(--oro);padding-left:2.6cqw;font-size:2.1cqw;letter-spacing:.16em;font-weight:600;line-height:1.35}
+.portada .edicion b{display:block;font-size:4.6cqw;letter-spacing:.02em;color:var(--oro-claro);font-weight:700}
+.portada .lema{display:flex;align-items:center;gap:2cqw;font-size:2.7cqw;letter-spacing:.3em;font-weight:500;margin-top:1.6cqw;width:69cqw}
+.portada .lema::before,.portada .lema::after{content:"";flex:1;height:.4cqw;background:var(--oro)}
+.portada h1{margin:6.5cqw 0 1.4cqw;font-weight:700;font-size:6.2cqw;line-height:1.08;letter-spacing:-.01em;text-shadow:0 .4cqw 2cqw #0006}
+.portada h1 span{color:var(--oro-claro)}
+.portada .bajada{font-size:3cqw;margin:0 0 2.4cqw;font-weight:400;text-shadow:0 .3cqw 1.4cqw #0008}
+.portada .raya{width:11cqw;height:.6cqw;background:var(--oro)}
+.portada .datos{position:absolute;left:5cqw;right:5cqw;bottom:5.5cqw;z-index:2;color:#fff;display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw}
+.portada .datos div{font-size:2.7cqw;line-height:1.2;font-weight:500;padding-left:3cqw;border-left:.4cqw solid var(--oro);text-shadow:0 .3cqw 1.4cqw #000a}
+.portada .datos div:first-child{border:0;padding-left:0}
+.portada .datos b{color:var(--oro-claro);font-size:5cqw;font-weight:800}
+.portada .fin{position:absolute;left:0;right:0;bottom:2cqw;height:.6cqw;background:var(--oro-grad);z-index:2}
 
 /* ---------- Índice ---------- */
-.indice .in{padding-bottom:13cqw}
-.indice .regla{margin-bottom:2cqw}
+.indice .in{padding-bottom:10cqw}
 .indice ol{list-style:none;margin:0;padding:0;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
-.indice li{display:flex;gap:4cqw;align-items:baseline;padding:0 0 1cqw;border-bottom:1px solid #1d2a2e1f;cursor:pointer}
-.indice li b{font-family:var(--serif);font-size:5cqw;color:var(--arena);font-weight:500;width:9cqw}
-.indice li span{font-family:var(--serif);font-size:4.2cqw;color:var(--petroleo)}
-.indice li small{display:block;font-family:var(--sans);font-size:2.5cqw;color:#1d2a2e99;font-weight:300}
+.indice li{display:flex;gap:4cqw;align-items:center;padding:0 0 1.1cqw;border-bottom:1px solid #10233f1c;cursor:pointer}
+.indice li b{font-size:4.4cqw;color:var(--oro);font-weight:800;width:8cqw}
+.indice li span{font-size:3.4cqw;color:var(--marino);font-weight:700}
+.indice li small{display:block;font-size:2.2cqw;color:#1a223399;font-weight:400}
 
 /* ---------- Mensaje de dirección ---------- */
-.direccion .retrato{height:42cqw;margin:-8cqw -8cqw 5cqw}
-.direccion blockquote{font-family:var(--serif);font-style:italic;font-size:5cqw;line-height:1.2;color:var(--petroleo);margin:0 0 3cqw}
-.firma{margin-top:auto;font-size:2.8cqw}
-.firma b{display:block;font-family:var(--serif);font-size:4.4cqw;font-weight:600;color:var(--petroleo)}
+.direccion .retrato{height:40cqw;margin:-6.5cqw -6cqw 4cqw;flex:none}
+.direccion blockquote{font-weight:600;font-size:4cqw;line-height:1.3;color:var(--marino);margin:0 0 3cqw;border-left:.8cqw solid var(--oro);padding-left:3.4cqw}
+.direccion p{font-size:2.7cqw}
+.firma{margin-top:auto;font-size:2.5cqw}
+.firma b{display:block;font-size:3.5cqw;font-weight:700;color:var(--marino)}
+
+/* ---------- Nota central ---------- */
+.nota .arriba{position:absolute;top:8.5cqw;left:0;right:0;height:37cqw;display:grid;grid-template-columns:54% 1fr}
+.nota .titular{padding:3.4cqw 3cqw 0 4cqw;display:flex;flex-direction:column}
+.nota h2{margin:0 0 2cqw;font-weight:800;font-size:5.1cqw;line-height:1.02;color:var(--marino);border-left:.7cqw solid var(--oro);padding-left:2.4cqw;letter-spacing:-.01em}
+.nota h2 span{color:var(--oro)}
+.nota .bajada{font-size:2.5cqw;line-height:1.3;margin:0 0 2cqw}
+.nota .lugar{display:flex;gap:1.6cqw;align-items:flex-start;font-size:2.2cqw;font-weight:600;line-height:1.3}
+.nota .lugar svg{width:3.4cqw;flex:none;fill:var(--oro)}
+.nota .medio{position:absolute;top:47cqw;left:3cqw;right:3cqw;height:29cqw;display:grid;grid-template-columns:46% 1fr;gap:3cqw}
+.nota .medio p{font-size:2.45cqw;line-height:1.42;margin:0 0 1.8cqw}
+.nota .medio .cita{border-left:.5cqw solid var(--oro);padding-left:2.4cqw}
+.nota .fotos{position:absolute;top:77.5cqw;left:3cqw;right:3cqw;height:25cqw;display:grid;grid-template-columns:55% 1fr;gap:1.6cqw}
+.banda{position:absolute;top:104cqw;left:3cqw;right:3cqw;height:14cqw;background:var(--marino);color:#fff;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;padding:0 1.6cqw}
+.banda>div{display:flex;align-items:center;gap:1.8cqw;padding:0 1.6cqw;border-left:.3cqw solid var(--oro);height:9cqw}
+.banda>div:first-child{border:0}
+.banda svg{width:6.4cqw;flex:none;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.banda b{display:block;font-size:5.8cqw;line-height:1;font-weight:800;background:var(--oro-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.banda span{font-size:2cqw;line-height:1.2;display:block}
+.valores{position:absolute;left:3cqw;right:15cqw;bottom:3.4cqw;display:flex;align-items:center;gap:2cqw;font-size:1.9cqw;letter-spacing:.18em;font-weight:600;color:var(--marino)}
+.valores::before,.valores::after{content:"";flex:1;height:.4cqw;background:var(--oro);min-width:2cqw}
+.valores span{background:var(--gris);padding:1cqw 2cqw;white-space:nowrap}
 
 /* ---------- Cifras ---------- */
-.cifras .in{align-items:center;text-align:center;justify-content:center}
-.cifras h2{font-family:var(--serif);font-weight:500;font-size:5cqw;letter-spacing:.06em;margin:0}
-.cifras .linea{width:1px;height:10cqw;background:#f5f1e899;margin:4cqw auto 5cqw}
-.cifra{margin-bottom:6cqw}
-.cifra strong{display:block;font-family:var(--serif);font-weight:600;font-size:12cqw;line-height:1}
-.cifra span{font-size:2.6cqw;letter-spacing:.08em;opacity:.85}
+.cifras .grid{display:grid;grid-template-columns:1fr 1fr;gap:7cqw 5cqw;margin-top:4cqw}
+.cifra{border-top:.6cqw solid var(--oro);padding-top:3cqw}
+.cifra strong{display:block;font-weight:800;font-size:11cqw;line-height:1;background:var(--oro-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cifra span{font-size:2.7cqw;line-height:1.3;display:block;margin-top:1.4cqw}
 
 /* ---------- Artículo ---------- */
-.articulo .lead{font-family:var(--serif);font-size:4.4cqw;line-height:1.3;font-weight:500;color:var(--petroleo)}
-.articulo .foto{height:40cqw;margin:2cqw 0 4cqw}
+.articulo .lead{font-size:3.2cqw;line-height:1.35;font-weight:600;color:var(--marino)}
+.articulo .foto{height:38cqw;margin:1cqw 0 4cqw;flex:none}
 .col2{columns:2;column-gap:5cqw}
-.col2 p{font-size:2.9cqw}
+.col2 p{font-size:2.6cqw}
 
 /* ---------- Tablero de proyectos ---------- */
-.proy{display:grid;grid-template-columns:30cqw 1fr;gap:4cqw;align-items:center;padding:3.4cqw 0;border-bottom:1px solid #1d2a2e1f}
-.proy .foto{height:24cqw}
-.proy h3{font-family:var(--serif);font-size:5cqw;font-weight:600;color:var(--petroleo);margin:0}
-.proy .tipo{font-size:2.4cqw;color:var(--agua);letter-spacing:.06em}
-.proy p{font-size:2.7cqw;margin:1cqw 0 1.6cqw}
-.barra-av{height:1.4cqw;background:#1d2a2e18;border-radius:1cqw;overflow:hidden}
-.barra-av i{display:block;height:100%;background:var(--petroleo)}
-.av-num{font-size:2.4cqw;margin-top:.8cqw;display:flex;justify-content:space-between;color:#1d2a2ebb}
+.proy{display:grid;grid-template-columns:30cqw 1fr;gap:4cqw;align-items:center;padding:3cqw 0;border-bottom:1px solid #10233f1c}
+.proy .foto{height:22cqw}
+.proy h3{font-size:3.8cqw;font-weight:700;color:var(--marino);margin:0}
+.proy .tipo{font-size:2cqw;color:var(--oro);letter-spacing:.12em;font-weight:700}
+.proy p{font-size:2.5cqw;margin:1cqw 0 1.6cqw}
+.barra-av{height:1.4cqw;background:#10233f18;overflow:hidden}
+.barra-av i{display:block;height:100%;background:var(--oro-grad)}
+.av-num{font-size:2.3cqw;margin-top:.8cqw;display:flex;justify-content:space-between;color:#1a2233bb;font-weight:600}
 
 /* ---------- Logros ---------- */
-.logro{display:grid;grid-template-columns:12cqw 1fr;gap:4cqw;padding:3.4cqw 0;border-bottom:1px solid #1d2a2e1f}
-.logro b{font-family:var(--serif);font-size:9cqw;line-height:.9;color:var(--arena);font-weight:500}
-.logro h3{font-family:var(--serif);font-size:4.6cqw;margin:0 0 1cqw;color:var(--petroleo)}
-.logro p{font-size:2.8cqw;margin:0}
-.logro small{font-size:2.3cqw;color:var(--agua);letter-spacing:.05em}
+.logro{display:grid;grid-template-columns:11cqw 1fr;gap:4cqw;padding:3cqw 0;border-bottom:1px solid #10233f1c}
+.logro b{font-size:7.2cqw;line-height:.9;color:var(--oro);font-weight:800}
+.logro h3{font-size:3.6cqw;margin:0 0 1cqw;color:var(--marino);font-weight:700}
+.logro p{font-size:2.5cqw;margin:0}
+.logro small{font-size:2cqw;color:var(--oro);letter-spacing:.12em;font-weight:700}
 
 /* ---------- Nuevo proyecto (foto a sangre con texto) ---------- */
-.nuevo .sangre::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#082f38f0 78%)}
-.nuevo .txt{position:absolute;left:8cqw;right:8cqw;bottom:11cqw;color:#f5f1e8;z-index:1}
-.nuevo h2.tit{color:#f5f1e8}
-.nuevo p{color:#f5f1e8e6}
-.etiqueta{display:inline-block;font-size:2.4cqw;border:1px solid var(--arena);color:var(--arena);padding:.8cqw 2.4cqw;margin-bottom:3cqw;border-radius:4cqw}
+.nuevo .fondo{position:absolute;inset:0}
+.nuevo .fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#0a1730f0 76%)}
+.nuevo .txt{position:absolute;left:6cqw;right:6cqw;bottom:12cqw;color:#fff;z-index:1}
+.nuevo h2.tit{color:#fff}
+.nuevo p{color:#ffffffe6}
 
 /* ---------- Equipo ---------- */
-.persona{display:grid;grid-template-columns:16cqw 1fr;gap:4cqw;align-items:center;padding:2.8cqw 0;border-bottom:1px solid #1d2a2e1f}
-.persona .foto{width:16cqw;height:16cqw;border-radius:50%}
-.persona h3{font-family:var(--serif);font-size:4.4cqw;margin:0;color:var(--petroleo)}
-.persona p{font-size:2.6cqw;margin:.4cqw 0 0}
-.persona small{font-size:2.3cqw;color:var(--agua);letter-spacing:.05em}
+.persona{display:grid;grid-template-columns:16cqw 1fr;gap:4cqw;align-items:center;padding:2.6cqw 0;border-bottom:1px solid #10233f1c}
+.persona .foto{width:16cqw;height:16cqw;border-radius:50%;box-shadow:0 0 0 .5cqw var(--oro)}
+.persona h3{font-size:3.5cqw;margin:0;color:var(--marino);font-weight:700}
+.persona p{font-size:2.5cqw;margin:.4cqw 0 0}
+.persona small{font-size:2cqw;color:var(--oro);letter-spacing:.12em;font-weight:700}
 
 /* ---------- Momentos (galería) ---------- */
-.galeria{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:38cqw 30cqw 30cqw;gap:2cqw;margin-top:1cqw}
+.galeria{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:36cqw 27cqw 27cqw;gap:1.6cqw}
 .galeria .foto:first-child{grid-column:1/3}
-.galeria .pie{font-size:2.3cqw;padding:5cqw 3cqw 2.4cqw}
 
 /* ---------- Próximamente ---------- */
-.agenda li{display:grid;grid-template-columns:15cqw 1fr;gap:4cqw;padding:3cqw 0;border-bottom:1px solid #f5f1e833;list-style:none}
 .agenda{margin:0;padding:0}
-.agenda .dia{font-family:var(--serif);font-size:9cqw;line-height:.9;color:var(--arena)}
-.agenda .dia small{display:block;font-family:var(--sans);font-size:2.4cqw;letter-spacing:.08em;color:#f5f1e8bb}
-.agenda h3{font-family:var(--serif);font-size:4.6cqw;margin:0 0 .6cqw}
-.agenda p{font-size:2.7cqw;margin:0;opacity:.85}
+.agenda li{display:grid;grid-template-columns:14cqw 1fr;gap:4cqw;padding:3cqw 0;border-bottom:1px solid #ffffff26;list-style:none}
+.agenda .dia{font-size:7.4cqw;line-height:.9;font-weight:800;color:var(--oro-claro)}
+.agenda .dia small{display:block;font-size:2.1cqw;letter-spacing:.16em;color:#ffffffbb;font-weight:600;margin-top:.8cqw}
+.agenda h3{font-size:3.6cqw;margin:0 0 .6cqw;font-weight:700}
+.agenda p{font-size:2.5cqw;margin:0;opacity:.85}
 
 /* ---------- Directorio ---------- */
-.dir dl{display:grid;grid-template-columns:1fr;gap:2.6cqw;margin:0 0 5cqw}
-.dir dt{font-size:2.3cqw;letter-spacing:.06em;color:var(--agua)}
-.dir dd{margin:0;font-family:var(--serif);font-size:4.2cqw;color:var(--petroleo)}
-.caja{background:var(--petroleo);color:#f5f1e8;padding:5cqw;margin-top:auto}
-.caja h3{font-family:var(--serif);font-size:5.2cqw;margin:0 0 1.6cqw;font-weight:500;font-style:italic}
-.caja p{font-size:2.8cqw;margin:0}
+.dir dl{display:grid;gap:2.6cqw;margin:0 0 5cqw}
+.dir dt{font-size:2cqw;letter-spacing:.14em;color:var(--oro);font-weight:700}
+.dir dd{margin:0;font-size:3.4cqw;color:var(--marino);font-weight:600}
+.caja{background:var(--marino);color:#fff;padding:5cqw;margin-top:auto;border-left:1cqw solid var(--oro)}
+.caja h3{font-size:4.1cqw;margin:0 0 1.6cqw;font-weight:700}
+.caja p{font-size:2.6cqw;margin:0}
 
 /* ---------- Contraportada ---------- */
-.contra .in{justify-content:space-between;align-items:center;text-align:center}
-.contra .logo{font-family:var(--serif);font-size:12cqw;font-weight:600;letter-spacing:.02em;margin-top:30cqw}
-.contra .logo small{display:block;font-family:var(--sans);font-size:2.8cqw;letter-spacing:.3em;font-weight:400;margin-top:1cqw}
-.contra p{font-size:2.8cqw;opacity:.8}
-.contra .lineas{display:flex;gap:4cqw;justify-content:center;font-size:2.5cqw;color:var(--arena);margin-bottom:8cqw}
+.contra{background:var(--marino-osc)}
+.contra .in{justify-content:space-between;align-items:center;text-align:center;padding-top:10cqw;color:#fff}
+.contra .logo-hd{width:46cqw;aspect-ratio:580/410;margin:26cqw auto 0;color:#fff;fill:currentColor;display:block}
+.contra .lineas{display:flex;gap:3cqw;justify-content:center;font-size:2.2cqw;color:var(--oro-claro);margin-bottom:3cqw;letter-spacing:.14em;font-weight:600;flex-wrap:wrap}
+.contra p{font-size:2.5cqw;opacity:.8;margin-bottom:6cqw}
+.contra .fin{position:absolute;left:0;right:0;bottom:4cqw;height:.6cqw;background:var(--oro-grad)}
 
-.logo-hd{fill:currentColor;display:block}
-.portada .sub .logo-hd{height:7cqw;width:auto;aspect-ratio:580/410}
-.contra .logo-hd{width:46cqw;height:auto;aspect-ratio:580/410;margin:26cqw auto 0;color:#f5f1e8}
-.dir .logo-hd{width:22cqw;aspect-ratio:580/410;color:var(--petroleo);margin-top:4cqw}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -179,10 +224,10 @@ h2.tit em{font-weight:500}
 <!-- LOGOTIPO H+D (vector) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo-hd" viewBox="120 60 580 410"><g><rect x="145" y="82" width="50" height="258" rx="3"/><rect x="195" y="183" width="115" height="49"/><rect x="310" y="82" width="50" height="101" rx="3"/><rect x="310" y="232" width="50" height="108" rx="3"/><rect x="383" y="108" width="52" height="197" rx="3"/><rect x="360" y="183" width="97" height="49"/><rect x="457" y="82" width="48" height="101" rx="3"/><rect x="457" y="232" width="48" height="108" rx="3"/><path d="M505 82H548A129 129 0 0 1 548 340H505V292H548A81 81 0 0 0 548 130H505Z"/></g><text x="410" y="437" text-anchor="middle" font-family="Jost,Inter,Helvetica,Arial,sans-serif" font-size="40" letter-spacing="1">INVERSIONES Y PROYECTOS</text></symbol></svg>
 <header class="barra">
-  <div class="marca">Visión H+D <small>Revista de H+D Inversiones y Proyectos · Diciembre 2026</small></div>
+  <div class="marca">VISIÓN <i>H+D</i> <small>Diciembre 2026</small></div>
   <a href="../../index.html">Ediciones anteriores</a>
 </header>
-<p class="aviso">Plantilla con textos, cifras e imágenes de ejemplo. Arrastra la esquina de una página o usa las flechas.</p>
+<p class="aviso">La portada y la nota central traen contenido real. Las demás páginas tienen textos e imágenes de ejemplo.</p>
 
 <main>
 <div class="libro-wrap">
@@ -192,30 +237,37 @@ h2.tit em{font-weight:500}
      PÁGINA 1 · PORTADA
      ===================================================== -->
 <div class="pagina portada" data-density="hard">
-  <div class="foto sangre" data-escena="ciudad"></div>
-  <div class="cab">
-    <p class="nombre">Visión <span>H+D</span></p>
-    <div class="sub"><span>H+D Inversiones y Proyectos</span><span>No. 01 · Diciembre 2026</span></div>
+  <div class="foto fondo"><img src="fotos/portada.jpg" alt="Vista aérea de un desarrollo de vivienda de H+D"></div>
+  <div class="top">
+    <p class="kicker">REVISTA CORPORATIVA</p>
+    <div class="fila">
+      <p class="nombre">VISIÓN <span>H+D</span></p>
+      <div class="edicion">EDICIÓN<br>DICIEMBRE<b>2026</b></div>
+    </div>
+    <div class="lema">INVERSIONES Y PROYECTOS</div>
+    <h1>Construimos el presente,<br><span>transformamos el futuro</span></h1>
+    <p class="bajada">Avances, logros y crecimiento de nuestros desarrollos</p>
+    <div class="raya"></div>
   </div>
-  <div class="pie-port">
-    <h1>Cerramos el año construyendo hogares y nuevos horizontes</h1>
-    <ul>
-      <li>Avance de obra en nuestros desarrollos</li>
-      <li>Presentamos el nuevo proyecto campestre</li>
-      <li>H+D en cifras: el año en resumen</li>
-    </ul>
+  <div class="datos">
+    <div><b>208</b> viviendas en proceso de entrega</div>
+    <div>Innovación en soluciones constructivas</div>
+    <div>Proyectos que construyen futuro</div>
   </div>
+  <div class="fin"></div>
 </div>
 
 <!-- PÁGINA 2 · CONTENIDO -->
 <div class="pagina indice">
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">CONTENIDO</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
   <div class="in">
-    <p class="seccion">En esta edición</p>
+    <p class="antetitulo">En esta edición</p>
     <h2 class="tit">Contenido</h2>
-    <div class="regla"></div>
+    <div class="barra-oro"></div>
     <ol>
       <li data-ir="3"><b>03</b><span>Mensaje de Dirección<small>Lo más relevante del mes</small></span></li>
-      <li data-ir="4"><b>04</b><span>H+D en cifras<small>Indicadores y resultados</small></span></li>
+      <li data-ir="4"><b>04</b><span>Nota central<small>Entrega de viviendas en el fraccionamiento 21 de Marzo</small></span></li>
+      <li data-ir="5"><b>05</b><span>H+D en cifras<small>Indicadores y resultados</small></span></li>
       <li data-ir="6"><b>06</b><span>Avances de proyectos<small>Así van nuestras obras</small></span></li>
       <li data-ir="8"><b>08</b><span>Logros del mes<small>Hitos de nuestros equipos</small></span></li>
       <li data-ir="9"><b>09</b><span>Nuevos proyectos<small>Oportunidades y lanzamientos</small></span></li>
@@ -224,154 +276,191 @@ h2.tit em{font-weight:500}
       <li data-ir="12"><b>12</b><span>Próximamente<small>Lo que viene en enero</small></span></li>
     </ol>
   </div>
-  <div class="folio"><span>Visión H+D · Diciembre 2026</span><span>02</span></div>
+  <div class="num izq">02</div>
 </div>
 
-<!-- PÁGINA 3 · MENSAJE DE DIRECCIÓN -->
+<!-- PÁGINA 3 · MENSAJE DE DIRECCIÓN (texto de ejemplo) -->
 <div class="pagina direccion">
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">DIRECCIÓN</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
   <div class="in">
     <div class="foto retrato" data-escena="torre"></div>
-    <p class="seccion">Mensaje de Dirección</p>
+    <p class="antetitulo">Mensaje de Dirección</p>
     <blockquote>“Cada vivienda entregada es una familia que confía en nosotros. Ese es el verdadero indicador de nuestro crecimiento.”</blockquote>
-    <p>Cerramos diciembre con avances importantes en nuestras tres líneas de negocio. En vivienda en serie mantuvimos el ritmo de entregas, nuestro desarrollo vertical se prepara para el arranque de obra y el primer proyecto campestre ya tiene plan maestro.</p>
+    <p>Cerramos diciembre con la entrega de las primeras 208 viviendas del fraccionamiento 21 de Marzo, un logro de todo el equipo. Nuestro desarrollo vertical se prepara para el arranque de obra y el primer proyecto campestre avanza en su planeación.</p>
     <p>Gracias a cada colaborador por su compromiso. Iniciamos el nuevo año con metas claras y un equipo más fuerte.</p>
-    <div class="firma"><b>Nombre del Director General</b>Dirección General, H+D Inversiones</div>
+    <div class="firma"><b>Nombre del Director General</b>Dirección General, H+D Inversiones y Proyectos</div>
   </div>
-  <div class="folio"><span>Mensaje de Dirección</span><span>03</span></div>
+  <div class="num">03</div>
 </div>
 
-<!-- PÁGINA 4 · H+D EN CIFRAS -->
+<!-- PÁGINA 4 · NOTA CENTRAL -->
+<div class="pagina nota">
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">NOTA CENTRAL</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
+  <div class="arriba">
+    <div class="foto"><img src="fotos/nota-evento.jpg" alt="Entrega presidencial de viviendas del programa Vivienda para el Bienestar"></div>
+    <div class="titular">
+      <h2>H+D, construyendo hogares y <span>transformando vidas</span></h2>
+      <p class="bajada">Entrega presidencial de viviendas en el fraccionamiento 21 de Marzo</p>
+      <div class="lugar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Altamira, Tamaulipas<br>11 de diciembre de 2026</span></div>
+    </div>
+  </div>
+  <div class="medio">
+    <div>
+      <p>La presidenta Claudia Sheinbaum encabezó la entrega de las primeras <b>208 viviendas</b> del fraccionamiento 21 de Marzo, como parte del programa Vivienda para el Bienestar.</p>
+      <p class="cita">Durante el evento, el director general del Infonavit, Octavio Romero Oropeza, reconoció la calidad de las construcciones de <b>H+D</b> y su participación en la donación de terreno para nueve viviendas adaptadas a personas con discapacidad.</p>
+    </div>
+    <div class="foto"><img src="fotos/nota-interior.jpg" alt="Interior de una vivienda entregada"></div>
+  </div>
+  <div class="fotos">
+    <div class="foto"><img src="fotos/nota-edificio-1.jpg" alt="Edificios del fraccionamiento 21 de Marzo"></div>
+    <div class="foto"><img src="fotos/nota-edificio-2.jpg" alt="Fachada de un edificio del fraccionamiento"></div>
+  </div>
+  <div class="banda">
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h36M10 42V14l12-6v34M22 42V18h16v24M14 18h4M14 24h4M14 30h4M14 36h4M27 24h6M27 30h6M27 36h6"/></svg><div><b>1,125</b><span>Viviendas contempladas en el desarrollo</span></div></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="18" r="9"/><circle cx="16" cy="18" r="3"/><path d="M23 23l17 17M33 33l4-4M37 37l3-3"/></svg><div><b>208</b><span>Viviendas entregadas en esta etapa</span></div></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="22" cy="7" r="3.5"/><path d="M22 12v14h12l5 12M22 18h10"/><path d="M16 22a11 11 0 1 0 15 13"/></svg><div><b>9</b><span>Viviendas accesibles contempladas</span></div></div>
+  </div>
+  <div class="valores"><span>CALIDAD CONSTRUCTIVA · RESPONSABILIDAD SOCIAL · INCLUSIÓN</span></div>
+  <div class="num">04</div>
+</div>
+
+<!-- PÁGINA 5 · H+D EN CIFRAS -->
 <div class="pagina oscura cifras">
+  <div class="cab" style="background:var(--marino-osc)"><b>VISIÓN <i>H+D</i></b><span class="sec">H+D EN CIFRAS</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
   <div class="in">
-    <h2>H+D EN CIFRAS</h2>
-    <p style="font-size:2.6cqw;opacity:.8;margin:1cqw 0 0">Diciembre 2026 · cifras de ejemplo</p>
-    <div class="linea"></div>
-    <div class="cifra"><strong>128</strong><span>VIVIENDAS ESCRITURADAS</span></div>
-    <div class="cifra"><strong>86%</strong><span>AVANCE PROMEDIO DE OBRA</span></div>
-    <div class="cifra"><strong>3</strong><span>LÍNEAS DE NEGOCIO ACTIVAS</span></div>
-    <div class="cifra"><strong>210+</strong><span>COLABORADORES</span></div>
+    <p class="antetitulo">Resultados del mes</p>
+    <h2 class="tit">H+D <span class="oro">en cifras</span></h2>
+    <div class="grid">
+      <div class="cifra"><strong>1,125</strong><span>Viviendas contempladas en el fraccionamiento 21 de Marzo</span></div>
+      <div class="cifra"><strong>208</strong><span>Viviendas entregadas en la primera etapa</span></div>
+      <div class="cifra"><strong>9</strong><span>Viviendas adaptadas para personas con discapacidad</span></div>
+      <div class="cifra"><strong>3</strong><span>Líneas de negocio: vivienda en serie, vertical y campestre</span></div>
+    </div>
   </div>
-  <div class="folio"><span>H+D en cifras</span><span>04</span></div>
+  <div class="num">05</div>
 </div>
 
-<!-- PÁGINA 5 · FOTO A SANGRE -->
-<div class="pagina">
-  <div class="foto sangre" data-escena="casas"><div class="pie">Vista aérea de uno de nuestros desarrollos de vivienda en serie. Foto de ejemplo.</div></div>
-</div>
-
-<!-- PÁGINA 6 · AVANCES (ARTÍCULO) -->
+<!-- PÁGINA 6 · AVANCES (ARTÍCULO, ejemplo) -->
 <div class="pagina articulo">
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">AVANCES</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
   <div class="in">
-    <p class="seccion">Avances de proyectos</p>
-    <h2 class="tit">Así avanzan <em>nuestras obras</em></h2>
-    <p class="lead">La segunda etapa de vivienda en serie alcanzó la recta final, con entregas programadas para el primer trimestre.</p>
+    <p class="antetitulo">Avances de proyectos</p>
+    <h2 class="tit">Así avanzan <span class="oro">nuestras obras</span></h2>
+    <p class="lead">La siguiente etapa de vivienda en serie avanza en urbanización y edificación, con entregas programadas para el primer trimestre.</p>
     <div class="foto" data-escena="obra"></div>
     <div class="col2">
       <p>Durante el mes se concluyeron trabajos de urbanización, redes de agua potable y pavimentación en las vialidades principales. El equipo de obra mantuvo cero incidentes de seguridad.</p>
-      <p>En paralelo, el área técnica concluyó la ingeniería del desarrollo vertical y se obtuvieron los permisos necesarios para iniciar la cimentación.</p>
+      <p>En paralelo, el área técnica concluyó la ingeniería del desarrollo vertical y se gestionan los permisos para iniciar la cimentación.</p>
     </div>
   </div>
-  <div class="folio"><span>Avances de proyectos</span><span>06</span></div>
+  <div class="num izq">06</div>
 </div>
 
-<!-- PÁGINA 7 · AVANCES (TABLERO) -->
+<!-- PÁGINA 7 · AVANCES (TABLERO, ejemplo) -->
 <div class="pagina">
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">AVANCES</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
   <div class="in">
-    <p class="seccion">Avances de proyectos</p>
-    <h2 class="tit">Estado de <em>cada desarrollo</em></h2>
+    <p class="antetitulo">Avances de proyectos</p>
+    <h2 class="tit">Estado de <span class="oro">cada desarrollo</span></h2>
     <!-- Para cambiar el avance, ajusta el número en style="width:XX%" y el texto -->
     <div class="proy"><div class="foto" data-escena="casas"></div><div>
-      <span class="tipo">VIVIENDA EN SERIE · INFONAVIT</span><h3>Residencial Ejemplo I</h3>
+      <span class="tipo">VIVIENDA EN SERIE · INFONAVIT</span><h3>Desarrollo de ejemplo</h3>
       <p>Urbanización concluida y viviendas en acabados.</p>
       <div class="barra-av"><i style="width:86%"></i></div><div class="av-num"><span>Avance</span><span>86%</span></div></div></div>
     <div class="proy"><div class="foto" data-escena="torre"></div><div>
-      <span class="tipo">DESARROLLO VERTICAL</span><h3>Torre Ejemplo</h3>
-      <p>Permisos listos, arranque de cimentación en enero.</p>
+      <span class="tipo">DESARROLLO VERTICAL</span><h3>Torre de ejemplo</h3>
+      <p>Permisos en trámite, arranque de cimentación próximo.</p>
       <div class="barra-av"><i style="width:12%"></i></div><div class="av-num"><span>Avance</span><span>12%</span></div></div></div>
     <div class="proy"><div class="foto" data-escena="campo"></div><div>
-      <span class="tipo">DESARROLLO CAMPESTRE</span><h3>Campestre Ejemplo</h3>
-      <p>Plan maestro y diseño de casa club aprobados.</p>
+      <span class="tipo">DESARROLLO CAMPESTRE</span><h3>Campestre de ejemplo</h3>
+      <p>Plan maestro y diseño de casa club en proceso.</p>
       <div class="barra-av"><i style="width:5%"></i></div><div class="av-num"><span>Avance</span><span>5%</span></div></div></div>
   </div>
-  <div class="folio"><span>Avances de proyectos</span><span>07</span></div>
+  <div class="num">07</div>
 </div>
 
 <!-- PÁGINA 8 · LOGROS DEL MES -->
 <div class="pagina">
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">LOGROS</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
   <div class="in">
-    <p class="seccion">Logros del mes</p>
-    <h2 class="tit">Hitos que <em>nos enorgullecen</em></h2>
-    <div class="regla"></div>
-    <div class="logro"><b>01</b><div><small>COMERCIAL</small><h3>Meta anual de ventas superada</h3><p>El equipo comercial cerró el año por encima del objetivo planteado.</p></div></div>
-    <div class="logro"><b>02</b><div><small>OBRA</small><h3>365 días sin accidentes</h3><p>Un año completo de operación segura en todos nuestros frentes de obra.</p></div></div>
-    <div class="logro"><b>03</b><div><small>ADMINISTRACIÓN</small><h3>Cierre fiscal en tiempo</h3><p>Procesos de cierre concluidos antes de la fecha programada.</p></div></div>
-    <div class="logro"><b>04</b><div><small>ATENCIÓN A CLIENTES</small><h3>Entrega de llaves récord</h3><p>El mes con más familias recibiendo su vivienda en la historia de la empresa.</p></div></div>
+    <p class="antetitulo">Logros del mes</p>
+    <h2 class="tit">Hitos que <span class="oro">nos enorgullecen</span></h2>
+    <div class="barra-oro"></div>
+    <div class="logro"><b>01</b><div><small>OBRA</small><h3>Primeras 208 viviendas entregadas</h3><p>Fraccionamiento 21 de Marzo, programa Vivienda para el Bienestar.</p></div></div>
+    <div class="logro"><b>02</b><div><small>CALIDAD</small><h3>Reconocimiento del Infonavit</h3><p>La calidad de nuestras construcciones fue reconocida durante la entrega.</p></div></div>
+    <div class="logro"><b>03</b><div><small>INCLUSIÓN</small><h3>Viviendas accesibles</h3><p>Donación de terreno para nueve viviendas adaptadas.</p></div></div>
+    <div class="logro"><b>04</b><div><small>EJEMPLO</small><h3>Logro de otra área</h3><p>Espacio para un hito de Comercial, Finanzas o Capital Humano.</p></div></div>
   </div>
-  <div class="folio"><span>Logros del mes</span><span>08</span></div>
+  <div class="num izq">08</div>
 </div>
 
-<!-- PÁGINA 9 · NUEVOS PROYECTOS -->
+<!-- PÁGINA 9 · NUEVOS PROYECTOS (ejemplo) -->
 <div class="pagina nuevo">
-  <div class="foto sangre" data-escena="campo"></div>
+  <div class="foto fondo" data-escena="campo"></div>
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">NUEVOS PROYECTOS</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
   <div class="txt">
-    <span class="etiqueta">Nuevos proyectos y oportunidades</span>
-    <h2 class="tit">Un nuevo estilo de vida <em>campestre</em></h2>
-    <p>Presentamos nuestro primer desarrollo de lotes residenciales con casa club, áreas verdes y amenidades pensadas para el descanso y la vida en familia. Lanzamiento previsto para el segundo trimestre.</p>
+    <p class="antetitulo">Nuevos proyectos y oportunidades</p>
+    <h2 class="tit">Un nuevo estilo de vida <span class="oro">campestre</span></h2>
+    <p>Preparamos nuestro primer desarrollo de lotes residenciales con casa club, áreas verdes y amenidades pensadas para el descanso y la vida en familia.</p>
   </div>
-  <div class="folio" style="color:#f5f1e8aa;border-color:#f5f1e833"><span>Nuevos proyectos</span><span>09</span></div>
+  <div class="num">09</div>
 </div>
 
-<!-- PÁGINA 10 · NUESTRO EQUIPO -->
+<!-- PÁGINA 10 · NUESTRO EQUIPO (ejemplo) -->
 <div class="pagina">
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">NUESTRO EQUIPO</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
   <div class="in">
-    <p class="seccion">Nuestro equipo</p>
-    <h2 class="tit">Las personas <em>detrás de H+D</em></h2>
+    <p class="antetitulo">Nuestro equipo</p>
+    <h2 class="tit">Las personas <span class="oro">detrás de H+D</span></h2>
     <div class="persona"><div class="foto" data-escena="gente"></div><div><small>ANIVERSARIO · 10 AÑOS</small><h3>Nombre Apellido</h3><p>Gerente de Obra. Una década construyendo con nosotros.</p></div></div>
     <div class="persona"><div class="foto" data-escena="gente"></div><div><small>RECONOCIMIENTO</small><h3>Nombre Apellido</h3><p>Asesora Comercial. Colaboradora del trimestre.</p></div></div>
     <div class="persona"><div class="foto" data-escena="gente"></div><div><small>NUEVO INGRESO</small><h3>Nombre Apellido</h3><p>Arquitecto de Proyecto. ¡Bienvenido al equipo!</p></div></div>
     <div class="persona"><div class="foto" data-escena="gente"></div><div><small>NUEVO INGRESO</small><h3>Nombre Apellido</h3><p>Analista de Finanzas. ¡Bienvenida al equipo!</p></div></div>
   </div>
-  <div class="folio"><span>Nuestro equipo</span><span>10</span></div>
+  <div class="num izq">10</div>
 </div>
 
 <!-- PÁGINA 11 · MOMENTOS H+D -->
 <div class="pagina">
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">MOMENTOS H+D</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
   <div class="in">
-    <p class="seccion">Momentos H+D</p>
-    <h2 class="tit">Así vivimos <em>diciembre</em></h2>
+    <p class="antetitulo">Momentos H+D</p>
+    <h2 class="tit">Así vivimos <span class="oro">diciembre</span></h2>
     <div class="galeria">
-      <div class="foto" data-escena="evento"><div class="pie">Posada anual de colaboradores</div></div>
-      <div class="foto" data-escena="gente"><div class="pie">Capacitación en seguridad</div></div>
-      <div class="foto" data-escena="obra"><div class="pie">Recorrido de obra con Dirección</div></div>
-      <div class="foto" data-escena="evento"><div class="pie">Entrega de llaves</div></div>
-      <div class="foto" data-escena="ciudad"><div class="pie">Reunión de planeación 2027</div></div>
+      <div class="foto"><img src="fotos/nota-edificio-1.jpg" alt="Fraccionamiento 21 de Marzo"><div class="pie">Entrega de viviendas en el fraccionamiento 21 de Marzo</div></div>
+      <div class="foto" data-escena="gente"><div class="pie">Capacitación (ejemplo)</div></div>
+      <div class="foto" data-escena="obra"><div class="pie">Recorrido de obra (ejemplo)</div></div>
+      <div class="foto" data-escena="evento"><div class="pie">Posada anual (ejemplo)</div></div>
+      <div class="foto" data-escena="ciudad"><div class="pie">Planeación 2027 (ejemplo)</div></div>
     </div>
   </div>
-  <div class="folio"><span>Momentos H+D</span><span>11</span></div>
+  <div class="num">11</div>
 </div>
 
-<!-- PÁGINA 12 · PRÓXIMAMENTE -->
+<!-- PÁGINA 12 · PRÓXIMAMENTE (ejemplo) -->
 <div class="pagina oscura">
+  <div class="cab" style="background:var(--marino-osc)"><b>VISIÓN <i>H+D</i></b><span class="sec">PRÓXIMAMENTE</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
   <div class="in">
-    <p class="seccion">Próximamente</p>
-    <h2 class="tit">Lo que viene <em>en enero</em></h2>
-    <div class="regla"></div>
+    <p class="antetitulo">Próximamente</p>
+    <h2 class="tit">Lo que viene <span class="oro">en enero</span></h2>
+    <div class="barra-oro"></div>
     <ul class="agenda">
       <li><div class="dia">08<small>ENE</small></div><div><h3>Arranque de cimentación</h3><p>Inicio formal de obra del desarrollo vertical.</p></div></li>
       <li><div class="dia">15<small>ENE</small></div><div><h3>Reunión anual de resultados</h3><p>Presentación de metas 2027 a todo el equipo.</p></div></li>
-      <li><div class="dia">22<small>ENE</small></div><div><h3>Entrega de viviendas</h3><p>Nueva etapa de entregas a familias Infonavit.</p></div></li>
+      <li><div class="dia">22<small>ENE</small></div><div><h3>Nueva etapa de entregas</h3><p>Siguiente grupo de viviendas.</p></div></li>
       <li><div class="dia">30<small>ENE</small></div><div><h3>Presentación campestre</h3><p>Primera sesión con inversionistas del proyecto.</p></div></li>
     </ul>
   </div>
-  <div class="folio"><span>Próximamente</span><span>12</span></div>
+  <div class="num izq">12</div>
 </div>
 
 <!-- PÁGINA 13 · DIRECTORIO -->
 <div class="pagina dir">
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">DIRECTORIO</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
   <div class="in">
-    <p class="seccion">Directorio</p>
-    <h2 class="tit">Hecho por <em>nuestro equipo</em></h2>
-    <div class="regla"></div>
+    <p class="antetitulo">Directorio</p>
+    <h2 class="tit">Hecho por <span class="oro">nuestro equipo</span></h2>
+    <div class="barra-oro"></div>
     <dl>
       <div><dt>DIRECCIÓN EDITORIAL</dt><dd>Nombre Apellido</dd></div>
       <div><dt>COORDINACIÓN Y REDACCIÓN</dt><dd>Nombre Apellido</dd></div>
@@ -380,18 +469,19 @@ h2.tit em{font-weight:500}
     </dl>
     <div class="caja"><h3>¿Tienes una noticia?</h3><p>Envía tus fotos y logros del mes a Comunicación antes del día 20. Las mejores historias aparecerán en la próxima edición.</p></div>
   </div>
-  <div class="folio"><span>Visión H+D · Uso interno</span><span>13</span></div>
+  <div class="num">13</div>
 </div>
 
 <!-- PÁGINA 14 · CONTRAPORTADA -->
-<div class="pagina oscura contra" data-density="hard">
+<div class="pagina contra" data-density="hard">
   <div class="in">
     <svg class="logo-hd" role="img" aria-label="H+D Inversiones y Proyectos"><use href="#logo-hd"/></svg>
     <div>
-      <div class="lineas"><span>Vivienda en serie</span><span>Vertical</span><span>Campestre</span></div>
-      <p>Visión H+D · Revista institucional · Diciembre 2026</p>
+      <div class="lineas"><span>VIVIENDA EN SERIE</span><span>·</span><span>VERTICAL</span><span>·</span><span>CAMPESTRE</span></div>
+      <p>Visión H+D · Revista corporativa · Diciembre 2026</p>
     </div>
   </div>
+  <div class="fin"></div>
 </div>
 
 </div>
@@ -413,43 +503,40 @@ h2.tit em{font-weight:500}
 <script>
 {
 /* Ilustraciones de relleno: se muestran solo mientras el marco no tenga una foto real */
-const C={p:'#0e4a57',o:'#082f38',a:'#2f7f86',r:'#c9ad7a',c:'#f5f1e8'};
+const C={p:'#10233f',o:'#0a1730',a:'#2c4f80',r:'#d9a93a',c:'#f6f3ec'};
 const cielo=(id,a,b)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="300" fill="url(#${id})"/>`;
 let n=0;
 const escenas={
-  ciudad(){const id='g'+(n++);let s=cielo(id,'#7fa9b0','#e8dcc4');
-    s+=`<circle cx="300" cy="120" r="26" fill="#f6e7c4" opacity=".8"/>`;
-    const capas=[[ '#5d8a92',150,22],[C.a,175,18],[C.p,200,16]];
-    capas.forEach(([col,base,w],k)=>{for(let x=-10;x<410;x+=w+4){const h=30+((x*7+k*53)%90);s+=`<rect x="${x}" y="${base-h}" width="${w}" height="${h+200}" fill="${col}"/>`;}});
-    s+=`<rect x="0" y="215" width="400" height="85" fill="${C.o}"/><rect x="0" y="215" width="400" height="3" fill="${C.r}" opacity=".5"/>`;
-    for(let i=0;i<14;i++)s+=`<rect x="${i*31}" y="${232+(i%3)*14}" width="18" height="1.5" fill="#ffffff" opacity=".25"/>`;
+  ciudad(){const id='g'+(n++);let s=cielo(id,'#6f8fbf','#efe3c6');
+    s+=`<circle cx="300" cy="120" r="26" fill="#f6dc9a" opacity=".85"/>`;
+    [['#5b77a3',150,22],[C.a,175,18],[C.p,200,16]].forEach(([col,base,w],k)=>{for(let x=-10;x<410;x+=w+4){const h=30+((x*7+k*53)%90);s+=`<rect x="${x}" y="${base-h}" width="${w}" height="${h+200}" fill="${col}"/>`;}});
+    s+=`<rect x="0" y="215" width="400" height="85" fill="${C.o}"/><rect x="0" y="215" width="400" height="3" fill="${C.r}" opacity=".7"/>`;
     return s},
-  torre(){const id='g'+(n++);let s=cielo(id,'#5f95a0','#dfe9e6');
+  torre(){const id='g'+(n++);let s=cielo(id,'#5f82b8','#e4e9f2');
     s+=`<polygon points="120,300 170,20 300,60 300,300" fill="${C.p}"/><polygon points="170,20 300,60 300,300 230,300" fill="${C.a}"/>`;
-    for(let y=40;y<300;y+=14)s+=`<line x1="${170-(y-20)*.18}" y1="${y}" x2="300" y2="${y+40*(1-y/300)}" stroke="#cfe3e3" stroke-opacity=".35"/>`;
+    for(let y=40;y<300;y+=14)s+=`<line x1="${170-(y-20)*.18}" y1="${y}" x2="300" y2="${y+40*(1-y/300)}" stroke="#d6e0f0" stroke-opacity=".35"/>`;
     s+=`<polygon points="0,300 0,200 70,170 110,300" fill="${C.o}" opacity=".85"/>`;return s},
-  casas(){const id='g'+(n++);let s=cielo(id,'#a9c6c3','#efe7d6');
-    s+=`<rect y="110" width="400" height="190" fill="#c9d3c4"/>`;
+  casas(){const id='g'+(n++);let s=cielo(id,'#9fb6d6','#f1e9d8');
+    s+=`<rect y="110" width="400" height="190" fill="#cdd5c6"/>`;
     for(let f=0;f<6;f++){const y=120+f*32,w=26+f*6;for(let x=-20+(f%2)*w/2;x<420;x+=w+6){
-      s+=`<rect x="${x}" y="${y}" width="${w}" height="${w*.55}" fill="${f%2?C.c:'#e9e1cf'}"/><polygon points="${x-2},${y} ${x+w/2},${y-w*.3} ${x+w+2},${y}" fill="${f%2?C.p:C.a}"/>`;}
+      s+=`<rect x="${x}" y="${y}" width="${w}" height="${w*.55}" fill="${f%2?C.c:'#ebe4d3'}"/><polygon points="${x-2},${y} ${x+w/2},${y-w*.3} ${x+w+2},${y}" fill="${f%2?C.p:C.a}"/>`;}
       s+=`<rect x="0" y="${y+w*.55+2}" width="400" height="4" fill="#9aa79a"/>`;}
     return s},
-  campo(){const id='g'+(n++);let s=cielo(id,'#8fb4b4','#f0e3c8');
-    s+=`<circle cx="90" cy="95" r="22" fill="#f8e9c6" opacity=".9"/>`;
+  campo(){const id='g'+(n++);let s=cielo(id,'#7e9cc8','#f3e2bf');
+    s+=`<circle cx="90" cy="95" r="22" fill="#f8e2a8" opacity=".9"/>`;
     s+=`<path d="M0 170 Q100 120 200 160 T400 140 V300 H0Z" fill="#7d9c86"/><path d="M0 210 Q120 170 240 200 T400 190 V300 H0Z" fill="#5e8470"/><path d="M0 250 Q150 225 400 245 V300 H0Z" fill="${C.p}"/>`;
-    for(let i=0;i<9;i++){const x=20+i*45;s+=`<line x1="${x}" y1="${205-(i%3)*6}" x2="${x+20}" y2="300" stroke="#e9e1cf" stroke-opacity=".35"/>`;}
-    s+=`<rect x="235" y="180" width="80" height="22" fill="${C.c}"/><rect x="228" y="174" width="94" height="7" fill="${C.o}"/><rect x="250" y="206" width="50" height="8" fill="#9fd0d2"/>`;
+    s+=`<rect x="235" y="180" width="80" height="22" fill="${C.c}"/><rect x="228" y="174" width="94" height="7" fill="${C.o}"/><rect x="250" y="206" width="50" height="8" fill="#9fc6e0"/>`;
     for(let i=0;i<10;i++){const x=10+i*41,y=230+(i%2)*10;s+=`<circle cx="${x}" cy="${y}" r="${9+(i%3)*3}" fill="${C.o}" opacity=".9"/>`;}
     return s},
-  obra(){const id='g'+(n++);let s=cielo(id,'#86aab0','#efe3c9');
+  obra(){const id='g'+(n++);let s=cielo(id,'#7f9cc6','#f1e4c6');
     for(let f=0;f<6;f++)s+=`<rect x="120" y="${250-f*28}" width="150" height="3" fill="${C.p}"/>`;
     for(let x=120;x<=270;x+=30)s+=`<rect x="${x}" y="110" width="4" height="140" fill="${C.p}"/>`;
     s+=`<rect x="300" y="30" width="5" height="220" fill="${C.r}"/><rect x="200" y="30" width="170" height="5" fill="${C.r}"/><line x1="230" y1="35" x2="230" y2="90" stroke="${C.o}"/><rect x="222" y="90" width="16" height="8" fill="${C.o}"/>`;
-    s+=`<rect y="250" width="400" height="50" fill="#b9a17a"/><rect y="250" width="400" height="4" fill="${C.o}" opacity=".4"/>`;return s},
-  gente(){const id='g'+(n++);let s=cielo(id,'#d8cdb6','#b9c9c6');
+    s+=`<rect y="250" width="400" height="50" fill="#b9a17a"/>`;return s},
+  gente(){const id='g'+(n++);let s=cielo(id,'#e2d6bb','#b8c4d8');
     [[110,C.p],[200,C.a],[290,C.o]].forEach(([x,c],i)=>{s+=`<circle cx="${x}" cy="${135+(i%2)*10}" r="38" fill="${c}"/><rect x="${x-62}" y="${190+(i%2)*10}" width="124" height="140" rx="60" fill="${c}"/>`});return s},
-  evento(){const id='g'+(n++);let s=cielo(id,'#0b3640','#1e5d67');
-    for(let i=0;i<26;i++)s+=`<circle cx="${(i*67)%400}" cy="${(i*41)%180}" r="${6+(i%4)*5}" fill="${i%3?'#f3d9a0':'#cfe6e4'}" opacity="${.15+(i%5)*.08}"/>`;
+  evento(){const id='g'+(n++);let s=cielo(id,'#0a1730','#1f3d6e');
+    for(let i=0;i<26;i++)s+=`<circle cx="${(i*67)%400}" cy="${(i*41)%180}" r="${6+(i%4)*5}" fill="${i%3?'#f3d38a':'#d6e0f0'}" opacity="${.15+(i%5)*.08}"/>`;
     for(let i=0;i<5;i++)s+=`<ellipse cx="${50+i*75}" cy="250" rx="30" ry="9" fill="${C.c}" opacity=".85"/><rect x="${45+i*75}" y="250" width="10" height="40" fill="${C.c}" opacity=".6"/>`;return s}
 };
 document.querySelectorAll('.foto[data-escena]').forEach(f=>{
