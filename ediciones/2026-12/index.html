@@ -155,11 +155,20 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
 /* ---------- Artículo ---------- */
 .articulo .lead{font-size:3.2cqw;line-height:1.35;font-weight:600;color:var(--marino)}
 .articulo .foto{height:38cqw;margin:1cqw 0 4cqw;flex:none}
-.avance-big{display:flex;align-items:center;gap:3cqw;margin:0 0 3cqw;padding-bottom:2.6cqw;border-bottom:1px solid #10233f1c}
+.avance-big{display:flex;align-items:center;gap:3cqw;margin:0 0 2.4cqw;padding-bottom:2cqw;border-bottom:1px solid #10233f1c}
 .avance-big b{flex:none;font-size:10cqw;line-height:1;font-weight:800;background:var(--oro-grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
 .avance-big span{font-size:2.7cqw;line-height:1.35;font-weight:500;color:var(--marino)}
-.articulo .foto.principal{height:40cqw;flex:none;margin:0 0 1.6cqw}
+.articulo .foto.principal{flex:1;min-height:0;height:auto;margin:0 0 2cqw}
 .articulo .dos{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;height:22cqw;flex:none}
+.hito{display:grid;grid-template-columns:24cqw 1fr;gap:3.4cqw;height:46cqw;flex:none;background:var(--gris);padding:2.4cqw;border-left:.8cqw solid var(--oro)}
+.hito .foto{height:100%;margin:0}
+.hito small{font-size:2cqw;letter-spacing:.16em;color:var(--oro);font-weight:700}
+.hito h3{margin:.6cqw 0 2cqw;font-size:3.9cqw;line-height:1.15;color:var(--marino);font-weight:800}
+.entregas{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;margin-bottom:2cqw}
+.entregas div{border-top:.4cqw solid var(--oro);padding-top:1cqw}
+.entregas b{display:block;font-size:6.4cqw;line-height:1;font-weight:800;color:var(--marino)}
+.entregas span{font-size:2cqw;line-height:1.25;display:block}
+.hito p{font-size:2.3cqw;line-height:1.4;margin:0}
 .col2{columns:2;column-gap:5cqw}
 .col2 p{font-size:2.6cqw}
 
@@ -445,10 +454,16 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
     <h2 class="tit">10 de Abril <span class="oro">toma forma</span></h2>
     <div class="avance-big"><b>19.98%</b><span>de avance de obra en nuestro nuevo desarrollo de vivienda en serie</span></div>
     <div class="foto principal"><img src="fotos/abril-edificios.jpg" alt="Edificios en construcción del fraccionamiento 10 de Abril"></div>
-    <div class="dos">
-      <div class="foto"><img src="fotos/abril-urbanizacion.jpg" alt="Trabajos de urbanización en 10 de Abril"><div class="pie">Urbanización</div></div>
-      <div class="foto"><img src="fotos/abril-conjunto.jpg" alt="Vista aérea del conjunto 10 de Abril"><div class="pie">Edificación</div></div>
+    <div class="hito">
+      <div class="foto"><img src="fotos/abril-entrega.jpg" alt="Edificio terminado en 10 de Abril"></div>
+      <div>
+        <small>PRIMER HITO</small>
+        <h3>Entregamos las primeras <span class="oro">32 viviendas</span></h3>
+        <div class="entregas"><div><b>16</b><span>en noviembre</span></div><div><b>16</b><span>en la primera semana de diciembre</span></div></div>
+        <p>Es nuestra primera entrega de un total de <b>2,464 viviendas</b> que contempla el proyecto, con <b>8,160 m²</b> de proyecto en García.</p>
+      </div>
     </div>
+  </div>
   </div>
   <div class="num izq">08</div>
 </div>
@@ -494,7 +509,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
     <div class="logro"><b>01</b><div><small>OBRA</small><h3>Primeras 208 viviendas entregadas</h3><p>Fraccionamiento 21 de Marzo, programa Vivienda para el Bienestar.</p></div></div>
     <div class="logro"><b>02</b><div><small>CALIDAD</small><h3>Reconocimiento del Infonavit</h3><p>La calidad de nuestras construcciones fue reconocida durante la entrega.</p></div></div>
     <div class="logro"><b>03</b><div><small>INCLUSIÓN</small><h3>Viviendas accesibles</h3><p>Donación de terreno para nueve viviendas adaptadas.</p></div></div>
-    <div class="logro"><b>04</b><div><small>EJEMPLO</small><h3>Logro de otra área</h3><p>Espacio para un hito de Comercial, Finanzas o Capital Humano.</p></div></div>
+    <div class="logro"><b>04</b><div><small>OBRA</small><h3>Primeras entregas en 10 de Abril</h3><p>32 viviendas entregadas entre noviembre y diciembre, de un total de 2,464.</p></div></div>
   </div>
   <div class="num izq">10</div>
 </div>
