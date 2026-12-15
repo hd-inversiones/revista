@@ -31,16 +31,17 @@ body{margin:0;font-family:var(--sans);color:var(--tinta);overflow-x:clip;
   background:radial-gradient(ellipse at 50% 30%,#1c3560 0%,#0d1c38 55%,#070f22 100%);
   display:flex;flex-direction:column;min-height:100vh}
 header.barra,footer.ctrl{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px clamp(12px,3vw,28px);color:#eef0f5}
+  padding:6px clamp(12px,2vw,24px);color:#eef0f5}
 .marca{font-weight:800;font-size:20px;letter-spacing:.02em}
 .marca i{font-style:normal;color:var(--oro)}
 .marca small{font-size:13px;opacity:.7;margin-left:8px;font-weight:400;letter-spacing:0}
 .barra a{color:#eef0f5;font-size:14px;text-decoration:none;border-bottom:1px solid #d9a93a99}
-main{flex:1;display:grid;place-items:center;padding:4px clamp(8px,2vw,24px)}
-.libro-wrap{width:min(100%,1100px,calc((100vh - 150px) * 1.5))}
+main{flex:1;display:grid;place-items:center;padding:0 clamp(4px,1vw,12px)}
+.libro-wrap{width:min(100%,calc((100vh - 96px) * 1.5))}
+@supports (height:100dvh){.libro-wrap{width:min(100%,calc((100dvh - 96px) * 1.5))}}
 #libro{margin:0 auto}
 footer.ctrl{justify-content:center}
-footer.ctrl button{font:inherit;font-size:15px;min-width:44px;min-height:44px;padding:0 16px;border-radius:22px;
+footer.ctrl button{font:inherit;font-size:15px;min-width:40px;min-height:38px;padding:0 16px;border-radius:22px;
   border:1px solid #d9a93a77;background:#ffffff10;color:#fff;cursor:pointer}
 footer.ctrl button:hover{background:#ffffff22}
 footer.ctrl button:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
@@ -352,7 +353,6 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
   <div class="marca">VISIÓN <i>H+D</i> <small>Diciembre 2026</small></div>
   <a href="../../index.html">Ediciones anteriores</a>
 </header>
-<p class="aviso">Nuestra gente, Próximamente y el directorio aún tienen textos de ejemplo.</p>
 
 <main>
 <div class="libro-wrap">
@@ -822,7 +822,7 @@ document.querySelectorAll('[data-video]').forEach(f=>{
 const libro=document.getElementById('libro');
 const ind=document.getElementById('indicador');
 const total=libro.querySelectorAll('.pagina').length;
-const pf=new St.PageFlip(libro,{width:550,height:733,size:'stretch',minWidth:260,maxWidth:1000,minHeight:346,maxHeight:1333,
+const pf=new St.PageFlip(libro,{width:550,height:733,size:'stretch',minWidth:260,maxWidth:2000,minHeight:346,maxHeight:2667,
   showCover:true,usePortrait:true,mobileScrollSupport:true,maxShadowOpacity:.45,flippingTime:850});
 pf.loadFromHTML(libro.querySelectorAll('.pagina'));
 const pinta=()=>{const i=pf.getCurrentPageIndex();
