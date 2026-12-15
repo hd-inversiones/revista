@@ -232,6 +232,28 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
 #visor iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #visor .cerrar{position:absolute;top:-52px;right:0;min-width:44px;min-height:44px;border-radius:22px;border:1px solid #d9a93a99;background:#ffffff14;color:#fff;font:600 15px var(--sans);padding:0 16px;cursor:pointer}
 
+/* ---------- Obra destacada (CIMA) ---------- */
+.obra-a .hero{position:absolute;top:8.5cqw;left:0;right:0;height:50cqw}
+.obra-a .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0a1730cc)}
+.obra-a .hero .sello{position:absolute;left:6cqw;bottom:3.4cqw;z-index:1;color:#fff;font-size:2.2cqw;letter-spacing:.2em;font-weight:600;border-left:.7cqw solid var(--oro);padding-left:2cqw}
+.obra-a .in{padding-top:62cqw}
+.obra-a h2.tit{font-size:6.2cqw}
+.obra-a .lead{font-size:2.9cqw;line-height:1.45;font-weight:500;color:var(--marino);margin-bottom:2.4cqw}
+.obra-a p{font-size:2.55cqw;line-height:1.5}
+.obra-b .in{padding-top:13cqw}
+.obra-b .foto.arranque{height:34cqw;flex:none;margin-bottom:3.4cqw}
+.datos-obra{display:grid;grid-template-columns:repeat(3,1fr);gap:3.4cqw 3cqw;margin-bottom:3.6cqw}
+.datos-obra div{border-top:.5cqw solid var(--oro);padding-top:1.6cqw}
+.datos-obra b{display:block;font-size:5.4cqw;line-height:1;font-weight:800;color:var(--marino)}
+.datos-obra b small{font-size:.5em}
+.datos-obra span{display:block;font-size:2.1cqw;line-height:1.25;margin-top:.8cqw}
+.espacios{display:grid;grid-template-columns:30cqw 1fr;gap:3cqw;flex:1;min-height:0}
+.espacios .foto{height:100%}
+.espacios ul{margin:0;padding:0;list-style:none;columns:2;column-gap:3cqw;font-size:2.3cqw;line-height:1.7;font-weight:500}
+.espacios li::before{content:"";display:inline-block;width:1.2cqw;height:1.2cqw;background:var(--oro);margin-right:1.4cqw;vertical-align:.2cqw}
+.espacios h3{margin:0 0 1.4cqw;font-size:3cqw;color:var(--marino);font-weight:800}
+.credito{font-size:1.8cqw!important;color:#1a223388;margin:2cqw 0 0!important}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -242,7 +264,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
   <div class="marca">VISIÓN <i>H+D</i> <small>Diciembre 2026</small></div>
   <a href="../../index.html">Ediciones anteriores</a>
 </header>
-<p class="aviso">La portada y la nota central traen contenido real. Las demás páginas tienen textos e imágenes de ejemplo.</p>
+<p class="aviso">La portada, la nota central y el CIMA traen contenido real. Las demás páginas tienen textos e imágenes de ejemplo.</p>
 
 <main>
 <div class="libro-wrap">
@@ -283,12 +305,13 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
       <li data-ir="3"><b>03</b><span>Mensaje de Dirección<small>Lo más relevante del mes</small></span></li>
       <li data-ir="4"><b>04</b><span>Nota central<small>Entrega de viviendas en el fraccionamiento 21 de Marzo</small></span></li>
       <li data-ir="5"><b>05</b><span>H+D en cifras<small>Indicadores y resultados</small></span></li>
-      <li data-ir="6"><b>06</b><span>Avances de proyectos<small>Así van nuestras obras</small></span></li>
-      <li data-ir="8"><b>08</b><span>Logros del mes<small>Hitos de nuestros equipos</small></span></li>
-      <li data-ir="9"><b>09</b><span>Nuevos proyectos<small>Oportunidades y lanzamientos</small></span></li>
-      <li data-ir="10"><b>10</b><span>Nuestro equipo<small>Reconocimientos e ingresos</small></span></li>
-      <li data-ir="11"><b>11</b><span>Momentos H+D<small>Eventos y actividades</small></span></li>
-      <li data-ir="12"><b>12</b><span>Próximamente<small>Lo que viene en enero</small></span></li>
+      <li data-ir="6"><b>06</b><span>Obra destacada: CIMA<small>Complejo Integral Multidisciplinario Altamira</small></span></li>
+      <li data-ir="8"><b>08</b><span>Avances de proyectos<small>Así van nuestras obras</small></span></li>
+      <li data-ir="10"><b>10</b><span>Logros del mes<small>Hitos de nuestros equipos</small></span></li>
+      <li data-ir="11"><b>11</b><span>Nuevos proyectos<small>Oportunidades y lanzamientos</small></span></li>
+      <li data-ir="12"><b>12</b><span>Nuestro equipo<small>Reconocimientos e ingresos</small></span></li>
+      <li data-ir="13"><b>13</b><span>Momentos H+D<small>Eventos y actividades</small></span></li>
+      <li data-ir="14"><b>14</b><span>Próximamente<small>Lo que viene en enero</small></span></li>
     </ol>
   </div>
   <div class="num izq">02</div>
@@ -356,6 +379,44 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
   <div class="num">05</div>
 </div>
 
+<!-- PÁGINA 6 · OBRA DESTACADA: CIMA (1 de 2) -->
+<div class="pagina obra-a">
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">OBRA DESTACADA</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
+  <div class="foto hero"><img src="fotos/cima-aerea.jpg" alt="Vista aérea del Complejo Integral Multidisciplinario Altamira"><div class="sello">CONSTRUIDO POR H+D</div></div>
+  <div class="in">
+    <p class="antetitulo">Complejo Integral Multidisciplinario Altamira</p>
+    <h2 class="tit">CIMA, una obra que <span class="oro">transforma Altamira</span></h2>
+    <p class="lead">H+D construyó el CIMA: casi 30 mil metros cuadrados para el deporte, la cultura, la educación y la recreación.</p>
+    <p>Es la obra insignia de la administración municipal del alcalde Armando Martínez Manríquez y el primer espacio de esta magnitud en Altamira. Ahí, el gobernador Américo Villarreal acompañó el segundo informe de gobierno del alcalde, el 21 de septiembre de 2026.</p>
+  </div>
+  <div class="num izq">06</div>
+</div>
+
+<!-- PÁGINA 7 · OBRA DESTACADA: CIMA (2 de 2) -->
+<div class="pagina obra-b">
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">OBRA DESTACADA</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
+  <div class="in">
+    <div class="foto arranque"><img src="fotos/cima-arranque.jpg" alt="Arranque de obra del CIMA con maquinaria de H+D"><div class="pie">Arranque de obra del CIMA, con maquinaria de H+D</div></div>
+    <div class="datos-obra">
+      <div><b>29,995<small>.63 m²</small></b><span>de superficie construida</span></div>
+      <div><b>3</b><span>niveles</span></div>
+      <div><b>4,200</b><span>personas de aforo en el auditorio</span></div>
+      <div><b>4</b><span>canchas climatizadas</span></div>
+      <div><b>14 ha</b><span>de predio</span></div>
+      <div><b>269,790</b><span>habitantes beneficiados</span></div>
+    </div>
+    <div class="espacios">
+      <div class="foto"><img src="fotos/cima-cancha.jpg" alt="Render de una cancha climatizada del CIMA"></div>
+      <div>
+        <h3>Todo en un mismo lugar</h3>
+        <ul><li>Auditorio</li><li>Gimnasio fitness</li><li>Yoga</li><li>Boxeo</li><li>Teatro</li><li>Danza</li><li>Música</li><li>Pintura</li><li>Salones multiusos</li><li>Cafetería</li><li>Vestidores</li><li>Áreas verdes</li><li>Accesos incluyentes</li></ul>
+      </div>
+    </div>
+    <p class="credito">Datos e imágenes: Gobierno Municipal de Altamira.</p>
+  </div>
+  <div class="num">07</div>
+</div>
+
 <!-- PÁGINA 6 · AVANCES (ARTÍCULO, ejemplo) -->
 <div class="pagina articulo">
   <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">AVANCES</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
@@ -369,7 +430,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
       <p>En paralelo, el área técnica concluyó la ingeniería del desarrollo vertical y se gestionan los permisos para iniciar la cimentación.</p>
     </div>
   </div>
-  <div class="num izq">06</div>
+  <div class="num izq">08</div>
 </div>
 
 <!-- PÁGINA 7 · AVANCES (TABLERO, ejemplo) -->
@@ -392,7 +453,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
       <p>Plan maestro y diseño de casa club en proceso.</p>
       <div class="barra-av"><i style="width:5%"></i></div><div class="av-num"><span>Avance</span><span>5%</span></div></div></div>
   </div>
-  <div class="num">07</div>
+  <div class="num">09</div>
 </div>
 
 <!-- PÁGINA 8 · LOGROS DEL MES -->
@@ -407,7 +468,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
     <div class="logro"><b>03</b><div><small>INCLUSIÓN</small><h3>Viviendas accesibles</h3><p>Donación de terreno para nueve viviendas adaptadas.</p></div></div>
     <div class="logro"><b>04</b><div><small>EJEMPLO</small><h3>Logro de otra área</h3><p>Espacio para un hito de Comercial, Finanzas o Capital Humano.</p></div></div>
   </div>
-  <div class="num izq">08</div>
+  <div class="num izq">10</div>
 </div>
 
 <!-- PÁGINA 9 · NUEVOS PROYECTOS (ejemplo) -->
@@ -419,7 +480,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
     <h2 class="tit">Un nuevo estilo de vida <span class="oro">campestre</span></h2>
     <p>Preparamos nuestro primer desarrollo de lotes residenciales con casa club, áreas verdes y amenidades pensadas para el descanso y la vida en familia.</p>
   </div>
-  <div class="num">09</div>
+  <div class="num">11</div>
 </div>
 
 <!-- PÁGINA 10 · NUESTRO EQUIPO (ejemplo) -->
@@ -433,7 +494,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
     <div class="persona"><div class="foto" data-escena="gente"></div><div><small>NUEVO INGRESO</small><h3>Nombre Apellido</h3><p>Arquitecto de Proyecto. ¡Bienvenido al equipo!</p></div></div>
     <div class="persona"><div class="foto" data-escena="gente"></div><div><small>NUEVO INGRESO</small><h3>Nombre Apellido</h3><p>Analista de Finanzas. ¡Bienvenida al equipo!</p></div></div>
   </div>
-  <div class="num izq">10</div>
+  <div class="num izq">12</div>
 </div>
 
 <!-- PÁGINA 11 · MOMENTOS H+D -->
@@ -450,7 +511,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
       <div class="foto" data-escena="ciudad"><div class="pie">Planeación 2027 (ejemplo)</div></div>
     </div>
   </div>
-  <div class="num">11</div>
+  <div class="num">13</div>
 </div>
 
 <!-- PÁGINA 12 · PRÓXIMAMENTE (ejemplo) -->
@@ -467,7 +528,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
       <li><div class="dia">30<small>ENE</small></div><div><h3>Presentación campestre</h3><p>Primera sesión con inversionistas del proyecto.</p></div></li>
     </ul>
   </div>
-  <div class="num izq">12</div>
+  <div class="num izq">14</div>
 </div>
 
 <!-- PÁGINA 13 · DIRECTORIO -->
@@ -485,7 +546,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
     </dl>
     <div class="caja"><h3>¿Tienes una noticia?</h3><p>Envía tus fotos y logros del mes a Comunicación antes del día 20. Las mejores historias aparecerán en la próxima edición.</p></div>
   </div>
-  <div class="num">13</div>
+  <div class="num">15</div>
 </div>
 
 <!-- PÁGINA 14 · CONTRAPORTADA -->
