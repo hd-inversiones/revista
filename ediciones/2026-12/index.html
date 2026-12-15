@@ -298,6 +298,38 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
 .tipo-viv li{margin-bottom:.9cqw;padding-left:2.6cqw;position:relative}
 .tipo-viv li::before{content:"";position:absolute;left:0;top:.9cqw;width:1.2cqw;height:1.2cqw;background:var(--oro)}
 
+/* ---------- Nuestra gente ---------- */
+.gente .in{padding-bottom:10cqw}
+.gente h2.tit{margin-bottom:1.4cqw}
+.gente .intro{font-size:2.6cqw!important;margin:0 0 2.4cqw!important;color:#1a2233cc}
+.gente h3.sub{font-size:3.6cqw;font-weight:800;color:var(--marino);margin:1.4cqw 0 .6cqw;padding-top:1.6cqw;border-top:.5cqw solid var(--oro);width:max-content}
+.gente .nota-sub{font-size:2.2cqw!important;margin:0 0 2cqw!important;color:#1a2233bb}
+.foto.avatar{width:13cqw;height:13cqw;border-radius:50%;box-shadow:0 0 0 .55cqw var(--oro);flex:none;margin:.6cqw}
+.cumples{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqw 2cqw;margin-bottom:1cqw}
+.cumple{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.25}
+.cumple .foto.avatar{margin-bottom:1.4cqw}
+.cumple b{font-size:2.3cqw;color:var(--marino)}
+.cumple span{font-size:2cqw;color:#1a2233aa}
+.cumple i{font-style:normal;font-size:2cqw;font-weight:700;color:var(--oro)}
+.celebra{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;flex:1;min-height:16cqw}
+.tarjetas{display:grid;gap:1.6cqw;margin-bottom:1cqw}
+.tarjeta{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:3cqw;background:var(--gris);padding:1.4cqw 3cqw 1.4cqw 1.6cqw;border-left:.7cqw solid var(--oro)}
+.tarjeta .foto.avatar{width:11cqw;height:11cqw}
+.tarjeta b{display:block;font-size:2.9cqw;color:var(--marino)}
+.tarjeta span{font-size:2.1cqw;color:#1a2233aa}
+.anios{text-align:center;border-left:1px solid #10233f33;padding-left:3cqw;min-width:14cqw}
+.anios strong{display:block;font-size:6cqw;line-height:1;font-weight:800;background:var(--oro-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.anios small{font-size:1.8cqw;font-weight:700;letter-spacing:.12em;color:var(--marino)}
+.ingresos{display:grid;grid-template-columns:1fr 1fr;gap:2cqw 3cqw;margin-bottom:1cqw}
+.ingreso{display:flex;align-items:center;gap:2.4cqw;line-height:1.3}
+.ingreso .foto.avatar{width:12cqw;height:12cqw}
+.ingreso b{display:block;font-size:2.4cqw;color:var(--marino)}
+.ingreso span{display:block;font-size:2cqw;color:#1a2233aa}
+.ingreso i{font-style:normal;font-size:2cqw;font-weight:700;color:var(--oro)}
+.banda-gente{margin:2.4cqw -6cqw 0;background:var(--marino);color:#fff;text-align:center;padding:2.6cqw 4cqw;border-top:.6cqw solid var(--oro)}
+.banda-gente b{display:block;font-size:2.7cqw;font-weight:700}
+.banda-gente span{font-size:2.3cqw;color:var(--oro-claro)}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -308,7 +340,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
   <div class="marca">VISIÓN <i>H+D</i> <small>Diciembre 2026</small></div>
   <a href="../../index.html">Ediciones anteriores</a>
 </header>
-<p class="aviso">Nuestro equipo, Próximamente y el directorio aún tienen textos de ejemplo.</p>
+<p class="aviso">Nuestra gente, Próximamente y el directorio aún tienen textos de ejemplo.</p>
 
 <main>
 <div class="libro-wrap">
@@ -354,8 +386,8 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
       <li data-ir="10"><b>10</b><span>Logros del mes<small>Hitos de nuestros equipos</small></span></li>
       <li data-ir="11"><b>11</b><span>Nuevos proyectos<small>Monte Azul y Stellaris</small></span></li>
       <li data-ir="14"><b>14</b><span>Momentos H+D<small>Así se vivió nuestra posada</small></span></li>
-      <li data-ir="16"><b>16</b><span>Nuestro equipo<small>Reconocimientos e ingresos</small></span></li>
-      <li data-ir="17"><b>17</b><span>Próximamente<small>Lo que viene en enero</small></span></li>
+      <li data-ir="16"><b>16</b><span>Nuestra gente<small>Cumpleaños, aniversarios y nuevos ingresos</small></span></li>
+      <li data-ir="19"><b>19</b><span>Próximamente<small>Lo que viene en enero</small></span></li>
     </ol>
   </div>
   <div class="num izq">02</div>
@@ -607,18 +639,49 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
   <div class="num">15</div>
 </div>
 
-<!-- PÁGINA 10 · NUESTRO EQUIPO (ejemplo) -->
-<div class="pagina">
-  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">NUESTRO EQUIPO</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
+<!-- NUESTRA GENTE (1 de 3) · CUMPLEAÑOS -->
+<div class="pagina gente">
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">NUESTRA GENTE</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
   <div class="in">
-    <p class="antetitulo">Nuestro equipo</p>
-    <h2 class="tit">Las personas <span class="oro">detrás de H+D</span></h2>
-    <div class="persona"><div class="foto" data-escena="gente"></div><div><small>ANIVERSARIO · 10 AÑOS</small><h3>Nombre Apellido</h3><p>Gerente de Obra. Una década construyendo con nosotros.</p></div></div>
-    <div class="persona"><div class="foto" data-escena="gente"></div><div><small>RECONOCIMIENTO</small><h3>Nombre Apellido</h3><p>Asesora Comercial. Colaboradora del trimestre.</p></div></div>
-    <div class="persona"><div class="foto" data-escena="gente"></div><div><small>NUEVO INGRESO</small><h3>Nombre Apellido</h3><p>Arquitecto de Proyecto. ¡Bienvenido al equipo!</p></div></div>
-    <div class="persona"><div class="foto" data-escena="gente"></div><div><small>NUEVO INGRESO</small><h3>Nombre Apellido</h3><p>Analista de Finanzas. ¡Bienvenida al equipo!</p></div></div>
+    <p class="antetitulo">Nuestra gente</p>
+    <h2 class="tit">Somos <span class="oro">H+D</span></h2>
+    <p class="intro">Celebramos a las personas que construyen nuestra historia.</p>
+    <h3 class="sub">Cumpleañeros del mes</h3>
+    <p class="nota-sub">¡Celebramos tu vida! Te deseamos alegría, éxitos y grandes momentos.</p>
+    <div class="cumples"><div class="cumple"><div class="foto avatar" data-escena="persona"></div><b>Nombre del colaborador</b><span>Departamento</span><i>[Día] de diciembre</i></div><div class="cumple"><div class="foto avatar" data-escena="persona"></div><b>Nombre del colaborador</b><span>Departamento</span><i>[Día] de diciembre</i></div><div class="cumple"><div class="foto avatar" data-escena="persona"></div><b>Nombre del colaborador</b><span>Departamento</span><i>[Día] de diciembre</i></div><div class="cumple"><div class="foto avatar" data-escena="persona"></div><b>Nombre del colaborador</b><span>Departamento</span><i>[Día] de diciembre</i></div><div class="cumple"><div class="foto avatar" data-escena="persona"></div><b>Nombre del colaborador</b><span>Departamento</span><i>[Día] de diciembre</i></div><div class="cumple"><div class="foto avatar" data-escena="persona"></div><b>Nombre del colaborador</b><span>Departamento</span><i>[Día] de diciembre</i></div></div>
+    <h3 class="sub">Momentos de la celebración</h3>
+    <div class="celebra"><div class="foto" data-escena="evento"><div class="pie">Fotografía de la celebración 1</div></div><div class="foto" data-escena="gente"><div class="pie">Fotografía de la celebración 2</div></div></div>
   </div>
   <div class="num izq">16</div>
+</div>
+
+<!-- NUESTRA GENTE (2 de 3) · ANIVERSARIOS Y RECONOCIMIENTOS -->
+<div class="pagina gente">
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">NUESTRA GENTE</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
+  <div class="in">
+    <p class="antetitulo">Somos H+D</p>
+    <h2 class="tit">Aniversarios <span class="oro">laborales</span></h2>
+    <p class="nota-sub">Celebramos tu trayectoria, dedicación y compromiso con H+D.</p>
+    <div class="tarjetas"><div class="tarjeta"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Puesto o departamento</span></div><div class="anios"><strong>[N]</strong><small>AÑOS</small></div></div><div class="tarjeta"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Puesto o departamento</span></div><div class="anios"><strong>[N]</strong><small>AÑOS</small></div></div><div class="tarjeta"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Puesto o departamento</span></div><div class="anios"><strong>[N]</strong><small>AÑOS</small></div></div></div>
+    <h3 class="sub">Reconocimientos</h3>
+    <div class="tarjetas"><div class="tarjeta"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Motivo del reconocimiento</span></div><div class="anios"><strong>★</strong><small>DESTACADO</small></div></div><div class="tarjeta"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Motivo del reconocimiento</span></div><div class="anios"><strong>★</strong><small>DESTACADO</small></div></div></div>
+  </div>
+  <div class="num">17</div>
+</div>
+
+<!-- NUESTRA GENTE (3 de 3) · NUEVOS INGRESOS -->
+<div class="pagina gente">
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">NUESTRA GENTE</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
+  <div class="in">
+    <p class="antetitulo">Somos H+D</p>
+    <h2 class="tit">Bienvenidos <span class="oro">al equipo</span></h2>
+    <p class="nota-sub">Damos la bienvenida a quienes se suman a construir con nosotros.</p>
+    <div class="ingresos"><div class="ingreso"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Puesto o departamento</span><i>¡Bienvenido(a)!</i></div></div><div class="ingreso"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Puesto o departamento</span><i>¡Bienvenido(a)!</i></div></div><div class="ingreso"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Puesto o departamento</span><i>¡Bienvenido(a)!</i></div></div><div class="ingreso"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Puesto o departamento</span><i>¡Bienvenido(a)!</i></div></div></div>
+    <h3 class="sub">Momentos de la celebración</h3>
+    <div class="celebra"><div class="foto" data-escena="evento"><div class="pie">Fotografía de la celebración 1</div></div><div class="foto" data-escena="gente"><div class="pie">Fotografía de la celebración 2</div></div></div>
+    <div class="banda-gente"><b>Los grandes proyectos se construyen con grandes personas.</b><span>¡Gracias por ser parte de H+D!</span></div>
+  </div>
+  <div class="num izq">18</div>
 </div>
 
 <!-- PÁGINA 12 · PRÓXIMAMENTE (ejemplo) -->
@@ -635,7 +698,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
       <li><div class="dia">30<small>ENE</small></div><div><h3>Presentación de Monte Azul</h3><p>Primera sesión con inversionistas del proyecto.</p></div></li>
     </ul>
   </div>
-  <div class="num">17</div>
+  <div class="num">19</div>
 </div>
 
 <!-- CONTRAPORTADA (con directorio) -->
@@ -708,6 +771,7 @@ const escenas={
     for(let x=120;x<=270;x+=30)s+=`<rect x="${x}" y="110" width="4" height="140" fill="${C.p}"/>`;
     s+=`<rect x="300" y="30" width="5" height="220" fill="${C.r}"/><rect x="200" y="30" width="170" height="5" fill="${C.r}"/><line x1="230" y1="35" x2="230" y2="90" stroke="${C.o}"/><rect x="222" y="90" width="16" height="8" fill="${C.o}"/>`;
     s+=`<rect y="250" width="400" height="50" fill="#b9a17a"/>`;return s},
+  persona(){return `<rect width="400" height="300" fill="#e4e7ec"/><circle cx="200" cy="118" r="48" fill="#a9b1bd"/><rect x="118" y="178" width="164" height="80" rx="40" fill="#a9b1bd"/>`},
   gente(){const id='g'+(n++);let s=cielo(id,'#e2d6bb','#b8c4d8');
     [[110,C.p],[200,C.a],[290,C.o]].forEach(([x,c],i)=>{s+=`<circle cx="${x}" cy="${135+(i%2)*10}" r="38" fill="${c}"/><rect x="${x-62}" y="${190+(i%2)*10}" width="124" height="140" rx="60" fill="${c}"/>`});return s},
   evento(){const id='g'+(n++);let s=cielo(id,'#0a1730','#1f3d6e');
