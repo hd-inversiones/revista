@@ -155,15 +155,20 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
 /* ---------- Artículo ---------- */
 .articulo .lead{font-size:3.2cqw;line-height:1.35;font-weight:600;color:var(--marino)}
 .articulo .foto{height:38cqw;margin:1cqw 0 4cqw;flex:none}
+.avance-big{display:flex;align-items:center;gap:3cqw;margin:0 0 3cqw;padding-bottom:2.6cqw;border-bottom:1px solid #10233f1c}
+.avance-big b{font-size:10cqw;line-height:1;font-weight:800;background:var(--oro-grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.avance-big span{font-size:2.7cqw;line-height:1.35;font-weight:500;color:var(--marino)}
+.articulo .foto.principal{flex:1;min-height:0;margin:0 0 1.6cqw}
+.articulo .dos{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;height:24cqw;flex:none}
 .col2{columns:2;column-gap:5cqw}
 .col2 p{font-size:2.6cqw}
 
 /* ---------- Tablero de proyectos ---------- */
-.proy{display:grid;grid-template-columns:30cqw 1fr;gap:4cqw;align-items:center;padding:3cqw 0;border-bottom:1px solid #10233f1c}
-.proy .foto{height:22cqw}
+.proy{display:grid;grid-template-columns:27cqw 1fr;gap:4cqw;align-items:center;padding:2.2cqw 0;border-bottom:1px solid #10233f1c}
+.proy .foto{height:17cqw}
 .proy h3{font-size:3.8cqw;font-weight:700;color:var(--marino);margin:0}
 .proy .tipo{font-size:2cqw;color:var(--oro);letter-spacing:.12em;font-weight:700}
-.proy p{font-size:2.5cqw;margin:1cqw 0 1.6cqw}
+.proy p{font-size:2.4cqw;margin:.6cqw 0 1.2cqw}
 .barra-av{height:1.4cqw;background:#10233f18;overflow:hidden}
 .barra-av i{display:block;height:100%;background:var(--oro-grad)}
 .av-num{font-size:2.3cqw;margin-top:.8cqw;display:flex;justify-content:space-between;color:#1a2233bb;font-weight:600}
@@ -306,7 +311,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
       <li data-ir="4"><b>04</b><span>Nota central<small>Entrega de viviendas en el fraccionamiento 21 de Marzo</small></span></li>
       <li data-ir="5"><b>05</b><span>H+D en cifras<small>Indicadores y resultados</small></span></li>
       <li data-ir="6"><b>06</b><span>Obra destacada: CIMA<small>Complejo Integral Multidisciplinario Altamira</small></span></li>
-      <li data-ir="8"><b>08</b><span>Avances de proyectos<small>Así van nuestras obras</small></span></li>
+      <li data-ir="8"><b>08</b><span>Avances de proyectos<small>10 de Abril y el estado de cada desarrollo</small></span></li>
       <li data-ir="10"><b>10</b><span>Logros del mes<small>Hitos de nuestros equipos</small></span></li>
       <li data-ir="11"><b>11</b><span>Nuevos proyectos<small>Oportunidades y lanzamientos</small></span></li>
       <li data-ir="12"><b>12</b><span>Nuestro equipo<small>Reconocimientos e ingresos</small></span></li>
@@ -417,17 +422,17 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
   <div class="num">07</div>
 </div>
 
-<!-- PÁGINA 6 · AVANCES (ARTÍCULO, ejemplo) -->
+<!-- AVANCES (ARTÍCULO) -->
 <div class="pagina articulo">
   <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">AVANCES</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
   <div class="in">
     <p class="antetitulo">Avances de proyectos</p>
-    <h2 class="tit">Así avanzan <span class="oro">nuestras obras</span></h2>
-    <p class="lead">La siguiente etapa de vivienda en serie avanza en urbanización y edificación, con entregas programadas para el primer trimestre.</p>
-    <div class="foto" data-escena="obra"></div>
-    <div class="col2">
-      <p>Durante el mes se concluyeron trabajos de urbanización, redes de agua potable y pavimentación en las vialidades principales. El equipo de obra mantuvo cero incidentes de seguridad.</p>
-      <p>En paralelo, Honos, nuestro desarrollo vertical, y Monte Azul, nuestro desarrollo campestre, avanzan en la fase de aprobación de diseño.</p>
+    <h2 class="tit">10 de Abril <span class="oro">toma forma</span></h2>
+    <div class="avance-big"><b>19.98%</b><span>de avance de obra en nuestro nuevo desarrollo de vivienda en serie</span></div>
+    <div class="foto principal"><img src="fotos/abril-edificios.jpg" alt="Edificios en construcción del fraccionamiento 10 de Abril"></div>
+    <div class="dos">
+      <div class="foto"><img src="fotos/abril-urbanizacion.jpg" alt="Trabajos de urbanización en 10 de Abril"><div class="pie">Urbanización</div></div>
+      <div class="foto"><img src="fotos/abril-conjunto.jpg" alt="Vista aérea del conjunto 10 de Abril"><div class="pie">Edificación</div></div>
     </div>
   </div>
   <div class="num izq">08</div>
@@ -442,8 +447,12 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
     <!-- Para cambiar el avance, ajusta el número en style="width:XX%" y el texto -->
     <div class="proy"><div class="foto"><img src="fotos/nota-edificio-2.jpg" alt="Edificio del fraccionamiento 21 de Marzo"></div><div>
       <span class="tipo">VIVIENDA EN SERIE · INFONAVIT</span><h3>Fraccionamiento 21 de Marzo</h3>
-      <p>Primera etapa entregada: 208 de 1,125 viviendas.</p>
-      <div class="barra-av"><i style="width:18%"></i></div><div class="av-num"><span>Viviendas entregadas</span><span>18%</span></div></div></div>
+      <p>Primeras 208 viviendas entregadas.</p>
+      <div class="barra-av"><i style="width:54.3%"></i></div><div class="av-num"><span>Avance de obra</span><span>54.30%</span></div></div></div>
+    <div class="proy"><div class="foto"><img src="fotos/abril-frente.jpg" alt="Fraccionamiento 10 de Abril"></div><div>
+      <span class="tipo">VIVIENDA EN SERIE · INFONAVIT</span><h3>Fraccionamiento 10 de Abril</h3>
+      <p>Edificación y urbanización en proceso.</p>
+      <div class="barra-av"><i style="width:19.98%"></i></div><div class="av-num"><span>Avance de obra</span><span>19.98%</span></div></div></div>
     <div class="proy"><div class="foto"><img src="fotos/honos-render.jpg" alt="Render de Honos, desarrollo vertical"></div><div>
       <span class="tipo">DESARROLLO VERTICAL</span><h3>Honos</h3>
       <p>En fase de aprobación de diseño.</p>
