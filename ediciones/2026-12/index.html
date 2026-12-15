@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visión H+D · Diciembre 2026</title>
+<!-- VISTA PREVIA AL COMPARTIR (WhatsApp, correo, redes). Cada mes: cambia el mes en título y descripciones, y "2026-12" en las 2 direcciones -->
+<meta name="description" content="Revista corporativa de H+D Inversiones y Proyectos. Edición diciembre 2026: entrega de 208 viviendas en 21 de Marzo, avances de obra y nuestra posada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Visión H+D">
+<meta property="og:title" content="Visión H+D · Edición Diciembre 2026">
+<meta property="og:description" content="Entrega de 208 viviendas en 21 de Marzo, avances de obra, nuevos proyectos y nuestra posada.">
+<meta property="og:url" content="https://hd-inversiones.github.io/revista/ediciones/2026-12/">
+<meta property="og:image" content="https://hd-inversiones.github.io/revista/ediciones/2026-12/fotos/compartir.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Revista digital corporativa mensual tipo flipbook de una desarrolladora inmobiliaria, con páginas que se pasan como una revista física. Incluye portada, mensaje del CEO, nota central, cifras, avances de obra, logros, nuevos proyectos, equipo, eventos, próximamente y contraportada. Estilo azul marino con acentos dorados, tipografía sans geométrica y fotos a sangre. También se conoce como revista interna, boletín institucional o house organ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,6 +137,24 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
 .indice li span{font-size:3.4cqw;color:var(--marino);font-weight:700}
 .indice li small{display:block;font-size:2.2cqw;color:#1a223399;font-weight:400}
 
+/* ---------- Galería ampliable ---------- */
+.ampliar{position:absolute;top:1.6cqw;right:1.6cqw;z-index:4;width:5.6cqw;height:5.6cqw;min-width:26px;min-height:26px;border-radius:50%;
+  border:0;background:#0a1730cc;color:var(--oro-claro);cursor:zoom-in;display:grid;place-items:center;padding:0;box-shadow:0 2px 8px #0005}
+.ampliar svg{width:55%;height:55%}
+.ampliar:hover{background:var(--oro);color:var(--marino-osc)}
+#galeria{position:fixed;inset:0;z-index:60;background:#050b18f2;display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 70px 16px;color:#fff}
+@media (max-width:600px){#galeria{padding:60px 8px 70px}}
+#galeria.abierto{display:flex}
+#galeria figure{margin:0;flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#galeria img{max-width:100%;max-height:calc(100% - 44px);object-fit:contain;box-shadow:0 20px 60px #0008}
+#galeria figcaption{font-size:14px;color:#eef0f5cc;margin-top:12px;text-align:center;min-height:20px}
+#galeria .g-top{position:absolute;top:10px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}
+#galeria .g-cont{font-size:14px;color:var(--oro-claro);letter-spacing:.1em}
+#galeria button{min-width:44px;min-height:44px;border-radius:22px;border:1px solid #d9a93a99;background:#ffffff14;color:#fff;font:600 15px var(--sans);padding:0 16px;cursor:pointer}
+#galeria .g-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:26px;padding:0;width:48px;height:48px}
+@media (max-width:600px){#galeria .g-nav{top:auto;bottom:12px;transform:none}}
+#galeria .g-ant{left:12px}#galeria .g-sig{right:12px}
+#galeria.uno .g-nav{display:none}
 /* ---------- Mensaje de dirección ---------- */
 .direccion .retrato{height:40cqw;margin:-6.5cqw -6cqw 4cqw;flex:none}
 .direccion blockquote{font-weight:600;font-size:4cqw;line-height:1.3;color:var(--marino);margin:0 0 3cqw;border-left:.8cqw solid var(--oro);padding-left:3.4cqw}
@@ -747,6 +776,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
 </div>
 </main>
 
+<div id="galeria" role="dialog" aria-modal="true" aria-label="Galería de fotos"><div class="g-top"><span class="g-cont"></span><button class="g-cerrar" type="button">Cerrar ✕</button></div><button class="g-nav g-ant" type="button" aria-label="Foto anterior">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="g-nav g-sig" type="button" aria-label="Foto siguiente">›</button></div>
 <div id="visor" role="dialog" aria-modal="true" aria-label="Video"><div class="marco"><button class="cerrar" type="button">Cerrar ✕</button></div></div>
 
 <footer class="ctrl">
@@ -809,6 +839,34 @@ document.querySelectorAll('.foto[data-escena]').forEach(f=>{
 });
 
 
+/* Galería: botón de lupa en cada foto; la abre en grande y permite pasar a las demás de esa doble página */
+const gal=document.getElementById('galeria'),gImg=gal.querySelector('img'),gPie=gal.querySelector('figcaption'),gCont=gal.querySelector('.g-cont');
+let gLista=[],gi=0;
+const gMuestra=()=>{const im=gLista[gi];gImg.src=im.currentSrc||im.src;gImg.alt=im.alt;
+  const pie=im.closest('.foto').querySelector('.pie');gPie.textContent=pie?pie.textContent:im.alt;
+  gCont.textContent=gLista.length>1?(gi+1)+' / '+gLista.length:'';gal.classList.toggle('uno',gLista.length<2)};
+const gMover=d=>{if(gLista.length<2)return;gi=(gi+d+gLista.length)%gLista.length;gMuestra()};
+const gCerrar=()=>{gal.classList.remove('abierto');gImg.removeAttribute('src')};
+gal.querySelector('.g-cerrar').onclick=gCerrar;gal.querySelector('.g-ant').onclick=()=>gMover(-1);gal.querySelector('.g-sig').onclick=()=>gMover(1);
+gal.addEventListener('click',e=>{if(e.target===gal||e.target.tagName==='FIGURE')gCerrar()});
+document.addEventListener('keydown',e=>{if(!gal.classList.contains('abierto'))return;
+  if(e.key==='Escape')gCerrar();if(e.key==='ArrowRight')gMover(1);if(e.key==='ArrowLeft')gMover(-1)});
+let gx=null;gImg.addEventListener('touchstart',e=>{gx=e.touches[0].clientX},{passive:true});
+gImg.addEventListener('touchend',e=>{if(gx===null)return;const dx=e.changedTouches[0].clientX-gx;if(Math.abs(dx)>40)gMover(dx<0?1:-1);gx=null});
+const todasPag=[...document.querySelectorAll('#libro .pagina')];
+const lupa='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
+document.querySelectorAll('#libro .foto:not(.avatar)').forEach(f=>{
+  const im=f.querySelector(':scope>img');if(!im)return;
+  const pag=f.closest('.pagina');const idx=todasPag.indexOf(pag);if(idx<=0||idx===todasPag.length-1)return; // sin lupa en portada y contraportada
+  const b=document.createElement('button');b.type='button';b.className='ampliar';b.setAttribute('aria-label','Ver foto en grande');b.innerHTML=lupa;
+  ['mousedown','touchstart','pointerdown'].forEach(ev=>b.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+  b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();
+    const par=idx%2===1?[idx,idx+1]:[idx-1,idx];
+    gLista=par.map(i=>todasPag[i]).filter(Boolean).flatMap(p=>[...p.querySelectorAll('.foto:not(.avatar)>img')]);
+    gi=Math.max(0,gLista.indexOf(im));gMuestra();gal.classList.add('abierto')});
+  f.appendChild(b);
+});
+
 /* Videos de YouTube: cualquier marco con data-video="enlace" muestra un botón "Ver video" */
 const idYT=u=>{u=(u||'').trim();const m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:'')};
 const visor=document.getElementById('visor'),marco=visor.querySelector('.marco');
@@ -840,7 +898,7 @@ pf.on('flip',pinta);pf.on('changeOrientation',pinta);pinta();
 document.getElementById('ant').onclick=()=>pf.flipPrev();
 document.getElementById('sig').onclick=()=>pf.flipNext();
 document.getElementById('pant').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
-document.addEventListener('keydown',e=>{if(visor.classList.contains('abierto'))return;if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev();});
+document.addEventListener('keydown',e=>{if(visor.classList.contains('abierto')||gal.classList.contains('abierto'))return;if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev();});
 // ----- Zoom: botones +/− (en celular también se puede pellizcar) -----
 const wrap=document.querySelector('.libro-wrap'),zona=document.querySelector('main'),zv=document.getElementById('zval');
 const pan=document.createElement('div');pan.className='pan';pan.title='Arrastra para moverte';wrap.appendChild(pan);
