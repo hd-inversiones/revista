@@ -40,7 +40,15 @@ main{flex:1;display:grid;place-items:center;padding:0 clamp(4px,1vw,12px)}
 .libro-wrap{width:min(100%,calc((100vh - 96px) * 1.5))}
 @supports (height:100dvh){.libro-wrap{width:min(100%,calc((100dvh - 96px) * 1.5))}}
 #libro{margin:0 auto}
-footer.ctrl{justify-content:center}
+footer.ctrl{justify-content:center;flex-wrap:wrap}
+.zoom-ctl{display:inline-flex;align-items:center;gap:6px}
+#zval{min-width:44px;text-align:center;font-size:13px;color:#eef0f5cc}
+body.zoom{height:100vh;height:100dvh}
+body.zoom main{display:block;overflow:auto;min-height:0;padding:8px}
+body.zoom .libro-wrap{position:relative;margin:0 auto}
+.pan{display:none}
+body.zoom .pan{display:block;position:absolute;inset:0;z-index:50;cursor:grab;touch-action:none}
+body.zoom .pan:active{cursor:grabbing}
 footer.ctrl button{font:inherit;font-size:15px;min-width:40px;min-height:38px;padding:0 16px;border-radius:22px;
   border:1px solid #d9a93a77;background:#ffffff10;color:#fff;cursor:pointer}
 footer.ctrl button:hover{background:#ffffff22}
@@ -745,6 +753,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
   <button id="ant" aria-label="Página anterior">‹ Anterior</button>
   <span id="indicador">Portada</span>
   <button id="sig" aria-label="Página siguiente">Siguiente ›</button>
+  <span class="zoom-ctl"><button id="zmenos" aria-label="Alejar">−</button><span id="zval">100%</span><button id="zmas" aria-label="Acercar">+</button></span>
   <button id="pant" aria-label="Pantalla completa">⛶</button>
 </footer>
 
@@ -832,6 +841,20 @@ document.getElementById('ant').onclick=()=>pf.flipPrev();
 document.getElementById('sig').onclick=()=>pf.flipNext();
 document.getElementById('pant').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 document.addEventListener('keydown',e=>{if(visor.classList.contains('abierto'))return;if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev();});
+// ----- Zoom: botones +/− (en celular también se puede pellizcar) -----
+const wrap=document.querySelector('.libro-wrap'),zona=document.querySelector('main'),zv=document.getElementById('zval');
+const pan=document.createElement('div');pan.className='pan';pan.title='Arrastra para moverte';wrap.appendChild(pan);
+let z=1;const pasos=[1,1.25,1.5,2,2.5,3];
+const ponZoom=nz=>{const cx=(zona.scrollLeft+zona.clientWidth/2)/z,cy=(zona.scrollTop+zona.clientHeight/2)/z;
+  z=nz;wrap.style.zoom=z;document.body.classList.toggle('zoom',z>1);zv.textContent=Math.round(z*100)+'%';
+  if(z>1){zona.scrollLeft=cx*z-zona.clientWidth/2;zona.scrollTop=cy*z-zona.clientHeight/2;}};
+document.getElementById('zmas').onclick=()=>{const n=pasos.find(p=>p>z);if(n)ponZoom(n)};
+document.getElementById('zmenos').onclick=()=>{const n=[...pasos].reverse().find(p=>p<z);if(n)ponZoom(n)};
+let arr=null;
+pan.addEventListener('pointerdown',e=>{arr={x:e.clientX,y:e.clientY,l:zona.scrollLeft,t:zona.scrollTop};pan.setPointerCapture(e.pointerId)});
+pan.addEventListener('pointermove',e=>{if(!arr)return;zona.scrollLeft=arr.l-(e.clientX-arr.x);zona.scrollTop=arr.t-(e.clientY-arr.y)});
+pan.addEventListener('pointerup',()=>arr=null);pan.addEventListener('pointercancel',()=>arr=null);
+document.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')document.getElementById('zmas').click();if(e.key==='-')document.getElementById('zmenos').click();});
 document.querySelectorAll('[data-ir]').forEach(li=>li.addEventListener('click',()=>pf.flip(+li.dataset.ir-1)));
 }
 </script>
