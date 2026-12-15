@@ -28,6 +28,7 @@ main{max-width:1100px;margin:0 auto;padding:40px 20px 60px}
 h2{color:var(--marino);font-size:24px;margin:0 0 20px;font-weight:800}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}
 a.ed{text-decoration:none;color:inherit;display:block}
+img.tapa{width:100%;height:auto;padding:0;object-fit:cover;border-bottom:0}
 .tapa{aspect-ratio:3/4;background:linear-gradient(180deg,#0b1d3d,#2a5590);color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px #0a173033;transition:transform .2s;border-bottom:5px solid var(--oro)}
 a.ed:hover .tapa{transform:translateY(-4px)}
 .tapa b{font-size:28px;font-weight:800;line-height:1}
@@ -46,9 +47,9 @@ footer{text-align:center;font-size:13px;color:#1a223388;padding:20px}
 <main>
   <h2>Todas las ediciones</h2>
   <div class="grid">
-    <!-- CADA MES: copia este bloque, pégalo arriba de los demás y cambia la carpeta, el mes y el título -->
+    <!-- CADA MES: copia este bloque, pégalo arriba de los demás y cambia la carpeta, el mes y el título. La miniatura (fotos/tapa.jpg) se genera con tapa.py -->
     <a class="ed" href="ediciones/2026-12/index.html">
-      <div class="tapa"><b>VISIÓN <span>H+D</span></b><small>EDICIÓN DICIEMBRE 2026</small></div>
+      <img class="tapa" src="ediciones/2026-12/fotos/tapa.jpg" alt="Portada de Visión H+D, edición diciembre 2026">
       <p>Construimos el presente, transformamos el futuro<br><small>Diciembre 2026</small></p>
     </a>
     <!-- FIN DEL BLOQUE -->
