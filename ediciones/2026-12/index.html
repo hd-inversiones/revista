@@ -46,6 +46,8 @@ header.barra,footer.ctrl{display:flex;align-items:center;justify-content:space-b
 .marca{font-weight:800;font-size:20px;letter-spacing:.02em}
 .marca i{font-style:normal;color:var(--oro)}
 .marca small{font-size:13px;opacity:.7;margin-left:8px;font-weight:400;letter-spacing:0}
+.ligas{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+.contra .liga-form{color:var(--oro-claro);font-weight:700;text-decoration:none;border-bottom:1px solid currentColor}
 .barra a{color:#eef0f5;font-size:14px;text-decoration:none;border-bottom:1px solid #d9a93a99}
 main{flex:1;display:grid;place-items:center;padding:0 clamp(4px,1vw,12px)}
 .libro-wrap{width:min(100%,calc((100vh - 96px) * 1.5))}
@@ -388,7 +390,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo-hd" viewBox="120 60 580 410"><g><rect x="145" y="82" width="50" height="258" rx="3"/><rect x="195" y="183" width="115" height="49"/><rect x="310" y="82" width="50" height="101" rx="3"/><rect x="310" y="232" width="50" height="108" rx="3"/><rect x="383" y="108" width="52" height="197" rx="3"/><rect x="360" y="183" width="97" height="49"/><rect x="457" y="82" width="48" height="101" rx="3"/><rect x="457" y="232" width="48" height="108" rx="3"/><path d="M505 82H548A129 129 0 0 1 548 340H505V292H548A81 81 0 0 0 548 130H505Z"/></g><text x="410" y="437" text-anchor="middle" textLength="530" lengthAdjust="spacingAndGlyphs" font-family="Jost,Inter,Helvetica,Arial,sans-serif" font-size="40" letter-spacing="1">INVERSIONES Y PROYECTOS</text></symbol></svg>
 <header class="barra">
   <div class="marca">VISIÓN <i>H+D</i> <small>Diciembre 2026</small></div>
-  <a href="../../index.html">Ediciones anteriores</a>
+  <nav class="ligas"><a href="https://forms.gle/FiJeT5Tgfkb3TPKk9" target="_blank" rel="noopener">Envía tu noticia</a><a href="../../index.html">Ediciones anteriores</a></nav>
 </header>
 
 <main>
@@ -762,7 +764,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
         <div><dt>DIRECCIÓN EDITORIAL</dt><dd>Nombre Apellido</dd></div>
         <div><dt>COORDINACIÓN Y REDACCIÓN</dt><dd>Nombre Apellido</dd></div>
         <div><dt>FOTOGRAFÍA</dt><dd>Áreas de Obra y Comunicación</dd></div>
-        <div><dt>¿TIENES UNA NOTICIA?</dt><dd>Envíala a Comunicación antes del día 20</dd></div>
+        <div><dt>¿TIENES UNA NOTICIA?</dt><dd>Envíala antes del día 25 en <a class="liga-form" href="https://forms.gle/FiJeT5Tgfkb3TPKk9" target="_blank" rel="noopener">el formulario de noticias ›</a></dd></div>
       </dl>
     </div>
     <div>
@@ -913,6 +915,7 @@ pan.addEventListener('pointerdown',e=>{arr={x:e.clientX,y:e.clientY,l:zona.scrol
 pan.addEventListener('pointermove',e=>{if(!arr)return;zona.scrollLeft=arr.l-(e.clientX-arr.x);zona.scrollTop=arr.t-(e.clientY-arr.y)});
 pan.addEventListener('pointerup',()=>arr=null);pan.addEventListener('pointercancel',()=>arr=null);
 document.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')document.getElementById('zmas').click();if(e.key==='-')document.getElementById('zmenos').click();});
+document.querySelectorAll('.liga-form').forEach(a=>['mousedown','touchstart','pointerdown'].forEach(ev=>a.addEventListener(ev,e=>e.stopPropagation(),{passive:true})));
 document.querySelectorAll('[data-ir]').forEach(li=>li.addEventListener('click',()=>pf.flip(+li.dataset.ir-1)));
 }
 </script>
