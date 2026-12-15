@@ -164,11 +164,11 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
 .col2 p{font-size:2.6cqw}
 
 /* ---------- Tablero de proyectos ---------- */
-.proy{display:grid;grid-template-columns:27cqw 1fr;gap:4cqw;align-items:center;padding:2.2cqw 0;border-bottom:1px solid #10233f1c}
-.proy .foto{height:17cqw}
-.proy h3{font-size:3.8cqw;font-weight:700;color:var(--marino);margin:0}
+.proy{display:grid;grid-template-columns:22cqw 1fr;gap:4cqw;align-items:center;padding:1.5cqw 0;border-bottom:1px solid #10233f1c}
+.proy .foto{height:14.5cqw}
+.proy h3{font-size:3.4cqw;font-weight:700;color:var(--marino);margin:0}
 .proy .tipo{font-size:2cqw;color:var(--oro);letter-spacing:.12em;font-weight:700}
-.proy p{font-size:2.4cqw;margin:.6cqw 0 1.2cqw}
+.proy p{font-size:2.2cqw;margin:.3cqw 0 .9cqw}
 .barra-av{height:1.4cqw;background:#10233f18;overflow:hidden}
 .barra-av i{display:block;height:100%;background:var(--oro-grad)}
 .av-num{font-size:2.3cqw;margin-top:.8cqw;display:flex;justify-content:space-between;color:#1a2233bb;font-weight:600}
@@ -259,6 +259,21 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
 .espacios h3{margin:0 0 1.4cqw;font-size:3cqw;color:var(--marino);font-weight:800}
 .credito{font-size:1.8cqw!important;color:#1a223388;margin:2cqw 0 0!important}
 
+/* ---------- Stellaris ---------- */
+.torres{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;flex:1;min-height:0}
+.torres>div{display:flex;flex-direction:column;min-height:0}
+.torres .foto{flex:1;min-height:0}
+.torres b{display:block;font-size:2.6cqw;color:var(--marino);font-weight:700;margin-top:1.2cqw;border-top:.4cqw solid var(--oro);padding-top:.8cqw}
+.torres span{font-size:1.9cqw;line-height:1.25}
+.tipo-viv{display:grid;grid-template-columns:40cqw 1fr;gap:4cqw;padding:3cqw 0;border-bottom:1px solid #10233f1c;flex:1;min-height:0}
+.tipo-viv .foto{height:100%}
+.tipo-viv small{font-size:2cqw;color:var(--oro);letter-spacing:.14em;font-weight:700}
+.tipo-viv h3{margin:.4cqw 0 1.2cqw;font-size:3.6cqw;color:var(--marino);font-weight:700}
+.tipo-viv .m2{font-size:8cqw;line-height:1;font-weight:800;background:var(--oro-grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:1.4cqw}
+.tipo-viv ul{margin:0;padding:0;list-style:none;font-size:2.3cqw;line-height:1.4}
+.tipo-viv li{margin-bottom:.9cqw;padding-left:2.6cqw;position:relative}
+.tipo-viv li::before{content:"";position:absolute;left:0;top:.9cqw;width:1.2cqw;height:1.2cqw;background:var(--oro)}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -269,7 +284,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
   <div class="marca">VISIÓN <i>H+D</i> <small>Diciembre 2026</small></div>
   <a href="../../index.html">Ediciones anteriores</a>
 </header>
-<p class="aviso">La portada, la nota central y el CIMA traen contenido real. Las demás páginas tienen textos e imágenes de ejemplo.</p>
+<p class="aviso">Equipo, Momentos, Próximamente y Directorio aún tienen textos e imágenes de ejemplo.</p>
 
 <main>
 <div class="libro-wrap">
@@ -313,10 +328,10 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
       <li data-ir="6"><b>06</b><span>Obra destacada: CIMA<small>Complejo Integral Multidisciplinario Altamira</small></span></li>
       <li data-ir="8"><b>08</b><span>Avances de proyectos<small>10 de Abril y el estado de cada desarrollo</small></span></li>
       <li data-ir="10"><b>10</b><span>Logros del mes<small>Hitos de nuestros equipos</small></span></li>
-      <li data-ir="11"><b>11</b><span>Nuevos proyectos<small>Oportunidades y lanzamientos</small></span></li>
-      <li data-ir="12"><b>12</b><span>Nuestro equipo<small>Reconocimientos e ingresos</small></span></li>
-      <li data-ir="13"><b>13</b><span>Momentos H+D<small>Eventos y actividades</small></span></li>
-      <li data-ir="14"><b>14</b><span>Próximamente<small>Lo que viene en enero</small></span></li>
+      <li data-ir="11"><b>11</b><span>Nuevos proyectos<small>Monte Azul y Stellaris</small></span></li>
+      <li data-ir="14"><b>14</b><span>Nuestro equipo<small>Reconocimientos e ingresos</small></span></li>
+      <li data-ir="15"><b>15</b><span>Momentos H+D<small>Eventos y actividades</small></span></li>
+      <li data-ir="16"><b>16</b><span>Próximamente<small>Lo que viene en enero</small></span></li>
     </ol>
   </div>
   <div class="num izq">02</div>
@@ -461,6 +476,10 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
       <span class="tipo">DESARROLLO CAMPESTRE</span><h3>Monte Azul</h3>
       <p>En fase de aprobación de diseño.</p>
       <div class="barra-av"><i style="width:10%"></i></div><div class="av-num"><span>Avance ilustrativo</span><span>10%</span></div></div></div>
+    <div class="proy"><div class="foto"><img src="fotos/stellaris-torre-2.jpg" alt="Render de Stellaris"></div><div>
+      <span class="tipo">VIVIENDA RESIDENCIAL · CANCÚN</span><h3>Stellaris</h3>
+      <p>En etapa de aprobación de diseño.</p>
+      <div class="barra-av"><i style="width:10%"></i></div><div class="av-num"><span>Avance ilustrativo</span><span>10%</span></div></div></div>
   </div>
   <div class="num">09</div>
 </div>
@@ -492,6 +511,43 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
   <div class="num">11</div>
 </div>
 
+<!-- NUEVOS PROYECTOS · STELLARIS (1 de 2) -->
+<div class="pagina obra-a">
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">NUEVOS PROYECTOS</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
+  <div class="foto hero"><img src="fotos/stellaris-fachada.jpg" alt="Render de la fachada de Stellaris"><div class="sello">VIVIENDA RESIDENCIAL · CANCÚN</div></div>
+  <div class="in">
+    <p class="antetitulo">Nuevos proyectos y oportunidades</p>
+    <h2 class="tit">Stellaris, vivienda residencial <span class="oro">en Cancún</span></h2>
+    <p class="lead">Nuestro proyecto de vivienda residencial de iniciativa privada, hoy en etapa de aprobación de diseño.</p>
+    <div class="torres">
+      <div><div class="foto"><img src="fotos/stellaris-torre-1.jpg" alt="Render de la Torre 1"></div><b>Torre 1</b><span>Tres niveles</span></div>
+      <div><div class="foto"><img src="fotos/stellaris-torre-2.jpg" alt="Render de la Torre 2"></div><b>Torre 2</b><span>Tres niveles y roof garden</span></div>
+      <div><div class="foto"><img src="fotos/stellaris-torre-3.jpg" alt="Render de la Torre 3"></div><b>Torre 3</b><span>Dos niveles y roof garden</span></div>
+    </div>
+  </div>
+  <div class="num izq">12</div>
+</div>
+
+<!-- NUEVOS PROYECTOS · STELLARIS (2 de 2) -->
+<div class="pagina">
+  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">NUEVOS PROYECTOS</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
+  <div class="in">
+    <p class="antetitulo">Stellaris</p>
+    <h2 class="tit">Dos formas <span class="oro">de vivir</span></h2>
+    <div class="tipo-viv">
+      <div class="foto"><img src="fotos/stellaris-planta.jpg" alt="Planta tipo de dos departamentos"></div>
+      <div><small>DEPARTAMENTO TIPO</small><span class="m2">69 m²</span><h3>Dos recámaras en una planta</h3>
+        <ul><li>Sala, comedor y cocina</li><li>Lavandería</li><li>Dos baños, uno en la recámara principal</li><li>Roof garden exclusivo del último nivel en las torres 2 y 3</li></ul></div>
+    </div>
+    <div class="tipo-viv" style="border:0">
+      <div class="foto"><img src="fotos/stellaris-casa.jpg" alt="Render de la fachada de la casa unifamiliar"></div>
+      <div><small>CASA UNIFAMILIAR</small><span class="m2">118 m²</span><h3>Tres recámaras</h3>
+        <ul><li>Planta baja: área social, lavandería y medio baño</li><li>Planta alta: tres recámaras y dos baños completos</li><li>Roof garden con terraza y pérgola</li></ul></div>
+    </div>
+  </div>
+  <div class="num">13</div>
+</div>
+
 <!-- PÁGINA 10 · NUESTRO EQUIPO (ejemplo) -->
 <div class="pagina">
   <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">NUESTRO EQUIPO</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
@@ -503,7 +559,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
     <div class="persona"><div class="foto" data-escena="gente"></div><div><small>NUEVO INGRESO</small><h3>Nombre Apellido</h3><p>Arquitecto de Proyecto. ¡Bienvenido al equipo!</p></div></div>
     <div class="persona"><div class="foto" data-escena="gente"></div><div><small>NUEVO INGRESO</small><h3>Nombre Apellido</h3><p>Analista de Finanzas. ¡Bienvenida al equipo!</p></div></div>
   </div>
-  <div class="num izq">12</div>
+  <div class="num izq">14</div>
 </div>
 
 <!-- PÁGINA 11 · MOMENTOS H+D -->
@@ -520,7 +576,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
       <div class="foto" data-escena="ciudad"><div class="pie">Planeación 2027 (ejemplo)</div></div>
     </div>
   </div>
-  <div class="num">13</div>
+  <div class="num">15</div>
 </div>
 
 <!-- PÁGINA 12 · PRÓXIMAMENTE (ejemplo) -->
@@ -537,7 +593,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
       <li><div class="dia">30<small>ENE</small></div><div><h3>Presentación de Monte Azul</h3><p>Primera sesión con inversionistas del proyecto.</p></div></li>
     </ul>
   </div>
-  <div class="num izq">14</div>
+  <div class="num izq">16</div>
 </div>
 
 <!-- PÁGINA 13 · DIRECTORIO -->
@@ -555,7 +611,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
     </dl>
     <div class="caja"><h3>¿Tienes una noticia?</h3><p>Envía tus fotos y logros del mes a Comunicación antes del día 20. Las mejores historias aparecerán en la próxima edición.</p></div>
   </div>
-  <div class="num">15</div>
+  <div class="num">17</div>
 </div>
 
 <!-- PÁGINA 14 · CONTRAPORTADA -->
