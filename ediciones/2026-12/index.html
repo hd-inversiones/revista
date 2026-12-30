@@ -272,6 +272,8 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
 .agenda .dia{font-size:7.4cqw;line-height:.9;font-weight:800;color:var(--oro-claro)}
 .agenda .dia small{display:block;font-size:2.1cqw;letter-spacing:.16em;color:#ffffffbb;font-weight:600;margin-top:.8cqw}
 .agenda h3{font-size:3.6cqw;margin:0 0 .6cqw;font-weight:700}
+.agenda .dia.mes{font-size:4.6cqw;letter-spacing:.06em;line-height:1.1}
+.agenda li:has(.mes){grid-template-columns:12cqw 1fr}
 .agenda p{font-size:2.5cqw;margin:0;opacity:.85}
 
 /* ---------- Directorio ---------- */
@@ -786,10 +788,9 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
     <h2 class="tit">Lo que viene <span class="oro">en enero</span></h2>
     <div class="barra-oro"></div>
     <ul class="agenda">
-      <li><div class="dia">08<small>ENE</small></div><div><h3>Revisión de diseño</h3><p>Seguimiento a la aprobación de Honos y Monte Azul.</p></div></li>
-      <li><div class="dia">15<small>ENE</small></div><div><h3>Reunión anual de resultados</h3><p>Presentación de metas 2027 a todo el equipo.</p></div></li>
-      <li><div class="dia">22<small>ENE</small></div><div><h3>Nueva etapa de entregas</h3><p>Siguiente grupo de viviendas.</p></div></li>
-      <li><div class="dia">30<small>ENE</small></div><div><h3>Presentación de Monte Azul</h3><p>Primera sesión con inversionistas del proyecto.</p></div></li>
+      <li><div class="dia mes">ENE</div><div><h3>Revisión de diseño</h3><p>Seguimiento a la aprobación de Honos y Monte Azul.</p></div></li>
+      <li><div class="dia mes">ENE</div><div><h3>Reunión anual de resultados</h3><p>Presentación de metas 2027 a todo el equipo.</p></div></li>
+      <li><div class="dia mes">ENE</div><div><h3>Nueva etapa de entregas</h3><p>Siguiente grupo de viviendas.</p></div></li>
     </ul>
   </div>
   <div class="num">21</div>
