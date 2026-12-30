@@ -373,6 +373,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
 .pagina .proximos li{margin:0;padding:0;display:block;position:static;text-align:left}
 .pagina .proximos li::before{content:none}
 .proximos i{font-style:normal;font-weight:700;color:var(--oro);margin-left:.8cqw}
+.tarjeta.sin-foto{grid-template-columns:1fr auto;padding:1.6cqw 3cqw;margin:.4cqw 0 .6cqw}
 .tarjetas{display:grid;gap:1.6cqw;margin-bottom:1cqw}
 .tarjeta{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:3cqw;background:var(--gris);padding:1.4cqw 3cqw 1.4cqw 1.6cqw;border-left:.7cqw solid var(--oro)}
 .tarjeta .foto.avatar{width:11cqw;height:11cqw}
@@ -446,8 +447,8 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
       <li data-ir="10"><b>10</b><span>Logros del mes<small>Hitos de nuestros equipos</small></span></li>
       <li data-ir="11"><b>11</b><span>Nuevos proyectos<small>Monte Azul y Stellaris</small></span></li>
       <li data-ir="14"><b>14</b><span>Momentos H+D<small>Posada e intercambio navideño</small></span></li>
-      <li data-ir="18"><b>18</b><span>Nuestra gente<small>Cumpleaños, aniversarios y nuevos ingresos</small></span></li>
-      <li data-ir="21"><b>21</b><span>Próximamente<small>Lo que viene en enero</small></span></li>
+      <li data-ir="18"><b>18</b><span>Nuestra gente<small>Cumpleaños y aniversarios</small></span></li>
+      <li data-ir="19"><b>19</b><span>Próximamente<small>Lo que viene en enero</small></span></li>
     </ol>
   </div>
   <div class="num izq">02</div>
@@ -730,7 +731,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
   <div class="num">17</div>
 </div>
 
-<!-- NUESTRA GENTE (1 de 3) · CUMPLEAÑOS -->
+<!-- NUESTRA GENTE · CUMPLEAÑOS Y ANIVERSARIOS (si hay nuevos ingresos o reconocimientos, se puede agregar otra página) -->
 <div class="pagina gente">
   <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">NUESTRA GENTE</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
   <div class="in">
@@ -743,41 +744,14 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
       <div class="cd-txt"><i>7 de diciembre</i><b>Ricardo Muñíz</b><span>Director de Planeación</span>
       <p>¡Muchas felicidades! Te deseamos alegría, éxitos y grandes momentos.</p></div>
     </div>
+    <h3 class="sub">Aniversario laboral</h3>
+    <div class="tarjeta sin-foto"><div><b>Irasema Morales</b><span>Gracias por tu trayectoria, dedicación y compromiso con H+D.</span></div><div class="anios"><strong>15</strong><small>AÑOS</small></div></div>
     <h3 class="sub">Momentos de la celebración</h3>
     <div class="celebra tres"><div class="foto"><img src="fotos/cumple-ricardo-pastel.jpg" alt="Ricardo Muñíz frente a su pastel de cumpleaños"></div><div class="foto"><img src="fotos/cumple-ricardo-grupo.jpg" alt="El equipo celebrando el cumpleaños de Ricardo"></div><div class="foto"><img src="fotos/cumple-ricardo-pasteles.jpg" alt="Pasteles de la celebración"></div></div>
     <!-- PRÓXIMOS CUMPLEAÑOS: solo nombre y fecha de los del mes siguiente (sin fotos) -->
     <div class="proximos"><b>Próximos cumpleaños · Enero</b><ul><li>Beatríz Dorantes Tapia<i>30 de enero</i></li></ul></div>
   </div>
   <div class="num izq">18</div>
-</div>
-
-<!-- NUESTRA GENTE (2 de 3) · ANIVERSARIOS Y RECONOCIMIENTOS -->
-<div class="pagina gente">
-  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">NUESTRA GENTE</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
-  <div class="in">
-    <p class="antetitulo">Somos H+D</p>
-    <h2 class="tit">Aniversarios <span class="oro">laborales</span></h2>
-    <p class="nota-sub">Celebramos tu trayectoria, dedicación y compromiso con H+D.</p>
-    <div class="tarjetas"><div class="tarjeta"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Puesto o departamento</span></div><div class="anios"><strong>[N]</strong><small>AÑOS</small></div></div><div class="tarjeta"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Puesto o departamento</span></div><div class="anios"><strong>[N]</strong><small>AÑOS</small></div></div><div class="tarjeta"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Puesto o departamento</span></div><div class="anios"><strong>[N]</strong><small>AÑOS</small></div></div></div>
-    <h3 class="sub">Reconocimientos</h3>
-    <div class="tarjetas"><div class="tarjeta"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Motivo del reconocimiento</span></div><div class="anios"><strong>★</strong><small>DESTACADO</small></div></div><div class="tarjeta"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Motivo del reconocimiento</span></div><div class="anios"><strong>★</strong><small>DESTACADO</small></div></div></div>
-  </div>
-  <div class="num">19</div>
-</div>
-
-<!-- NUESTRA GENTE (3 de 3) · NUEVOS INGRESOS -->
-<div class="pagina gente">
-  <div class="cab"><b>VISIÓN <i>H+D</i></b><span class="sec">NUESTRA GENTE</span><div class="ed">EDICIÓN<b>DICIEMBRE 2026</b></div></div>
-  <div class="in">
-    <p class="antetitulo">Somos H+D</p>
-    <h2 class="tit">Bienvenidos <span class="oro">al equipo</span></h2>
-    <p class="nota-sub">Damos la bienvenida a quienes se suman a construir con nosotros.</p>
-    <div class="ingresos"><div class="ingreso"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Puesto o departamento</span><i>¡Bienvenido(a)!</i></div></div><div class="ingreso"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Puesto o departamento</span><i>¡Bienvenido(a)!</i></div></div><div class="ingreso"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Puesto o departamento</span><i>¡Bienvenido(a)!</i></div></div><div class="ingreso"><div class="foto avatar" data-escena="persona"></div><div><b>Nombre del colaborador</b><span>Puesto o departamento</span><i>¡Bienvenido(a)!</i></div></div></div>
-    <h3 class="sub">Momentos de la celebración</h3>
-    <div class="celebra"><div class="foto" data-escena="evento"><div class="pie">Fotografía de la celebración 1</div></div><div class="foto" data-escena="gente"><div class="pie">Fotografía de la celebración 2</div></div></div>
-    <div class="banda-gente"><b>Los grandes proyectos se construyen con grandes personas.</b><span>¡Gracias por ser parte de H+D!</span></div>
-  </div>
-  <div class="num izq">20</div>
 </div>
 
 <!-- PÁGINA 12 · PRÓXIMAMENTE (ejemplo) -->
@@ -793,7 +767,7 @@ h2.tit{font-weight:800;font-size:7.2cqw;line-height:1.04;margin:0 0 3cqw;color:v
       <li><div class="dia mes">ENE</div><div><h3>Nueva etapa de entregas</h3><p>Siguiente grupo de viviendas.</p></div></li>
     </ul>
   </div>
-  <div class="num">21</div>
+  <div class="num">19</div>
 </div>
 
 <!-- CONTRAPORTADA (con directorio) -->
